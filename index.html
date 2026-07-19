@@ -184,7 +184,7 @@ tbody tr:last-child td { border-bottom: none; }
 <div id="tab-overview" class="tab-section active">
   <div class="page-header">
     <h1>📊 Fault Ticket — Network Engineering Overview</h1>
-    <p>สรุปภาพรวม Fault Ticket ทั้งหมด 6 เดือน (ม.ค.–มิ.ย. 2569) รวม 1,460,435 เคส | อัปเดต: 19/07/2026 13:39</p>
+    <p>สรุปภาพรวม Fault Ticket ทั้งหมด 6 เดือน (ม.ค.–มิ.ย. 2569) รวม 1,456,054 เคส | อัปเดต: 19/07/2026 13:46</p>
   </div>
   <div class="main-wrap">
 
@@ -192,15 +192,15 @@ tbody tr:last-child td { border-bottom: none; }
     <div class="kpi-grid kpi-4" style="margin-bottom:16px;">
       <div class="kpi-card">
         <div class="kpi-label">Total Tickets (6M)</div>
-        <div class="kpi-value" style="color:var(--accent)">1,460,435</div>
+        <div class="kpi-value" style="color:var(--accent)">1,456,054</div>
         <div class="kpi-sub">รวม 6 เดือน (ม.ค.–มิ.ย. 2026)</div>
         <div class="kpi-bar"><div class="kpi-bar-fill" style="width:100%;background:var(--accent)"></div></div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">OLT / Active Node</div>
-        <div class="kpi-value" style="color:var(--red)">4,562</div>
-        <div class="kpi-sub">0.3% | อุปกรณ์ชุมสายมีปัญหา</div>
-        <div class="kpi-bar"><div class="kpi-bar-fill" style="width:0.3%;background:var(--red)"></div></div>
+        <div class="kpi-value" style="color:var(--red)">181</div>
+        <div class="kpi-sub">0.0% | อุปกรณ์ชุมสายมีปัญหา</div>
+        <div class="kpi-bar"><div class="kpi-bar-fill" style="width:0.0%;background:var(--red)"></div></div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">ODN Total (L1+L2+DW)</div>
@@ -211,8 +211,8 @@ tbody tr:last-child td { border-bottom: none; }
       <div class="kpi-card">
         <div class="kpi-label">ONT / Modem / CPE</div>
         <div class="kpi-value" style="color:var(--yellow)">355,192</div>
-        <div class="kpi-sub">24.3% | อุปกรณ์ปลายทาง</div>
-        <div class="kpi-bar"><div class="kpi-bar-fill" style="width:24.3%;background:var(--yellow)"></div></div>
+        <div class="kpi-sub">24.4% | อุปกรณ์ปลายทาง</div>
+        <div class="kpi-bar"><div class="kpi-bar-fill" style="width:24.4%;background:var(--yellow)"></div></div>
       </div>
     </div>
 
@@ -270,8 +270,8 @@ tbody tr:last-child td { border-bottom: none; }
       </div>
       <!-- OLT trend -->
       <div class="chart-card">
-        <h3>OLT / Active Node Fault Trend</h3>
-        <p>จำนวน Ticket OLT / DSLAM / AM Node รายเดือน — กำลังเพิ่มขึ้นชัดเจน</p>
+        <h3>OLT / Active GPON Fault Trend</h3>
+        <p>จำนวน Ticket OLT รายเดือน — มีเสถียรภาพคงที่ (เฉลี่ย ~30 tickets/เดือน)</p>
         <div class="chart-wrap" style="height:220px">
           <canvas id="chartOLTTrend"></canvas>
         </div>
@@ -284,26 +284,26 @@ tbody tr:last-child td { border-bottom: none; }
 <!-- ================================================== OLT ================================================== -->
 <div id="tab-olt" class="tab-section">
   <div class="page-header">
-    <h1>🔌 OLT / Active Access Node Analysis</h1>
-    <p>วิเคราะห์ปัญหาอุปกรณ์ชุมสาย: AM Node, OLT Card/Port/Shelf, DSLAM — เพื่อวางแผน Upgrade & Replace</p>
+    <h1>🔌 OLT Node Analysis (FTTH GPON/XGS-PON)</h1>
+    <p>วิเคราะห์ปัญหาอุปกรณ์ชุมสาย OLT (Card / Port / Shelf) — เพื่อวางแผน Uptime & Hardware Replacement เชิงป้องกัน</p>
   </div>
   <div class="main-wrap">
     <div class="kpi-grid kpi-4" style="margin-bottom:24px;">
-      <div class="kpi-card"><div class="kpi-label">OLT Total (6M)</div><div class="kpi-value" style="color:var(--red)">4,562</div></div>
-      <div class="kpi-card"><div class="kpi-label">AM Node (Full Set)</div><div class="kpi-value" style="color:var(--orange)">3,812</div><div class="kpi-sub">เปลี่ยนทั้งตัว — สูงสุด</div></div>
-      <div class="kpi-card"><div class="kpi-label">DSLAM Port</div><div class="kpi-value" style="color:var(--yellow)">518</div><div class="kpi-sub">Port-level failure</div></div>
-      <div class="kpi-card"><div class="kpi-label">OLT Port Failure</div><div class="kpi-value" style="color:var(--cyan)">79</div><div class="kpi-sub">PON Port เสีย</div></div>
+      <div class="kpi-card"><div class="kpi-label">OLT Total (6M)</div><div class="kpi-value" style="color:var(--red)">181</div></div>
+      <div class="kpi-card"><div class="kpi-label">Card Failure</div><div class="kpi-value" style="color:var(--orange)">64</div><div class="kpi-sub">ชิ้นส่วนการ์ดเสียหาย</div></div>
+      <div class="kpi-card"><div class="kpi-label">Port Failure</div><div class="kpi-value" style="color:var(--yellow)">79</div><div class="kpi-sub">PON Port เสียระดับพอร์ต</div></div>
+      <div class="kpi-card"><div class="kpi-label">Shelf & Other Failure</div><div class="kpi-value" style="color:var(--cyan)">38</div><div class="kpi-sub">ปัญหาโครงสร้างตู้/พลังงาน</div></div>
     </div>
 
     <div class="charts-grid g-2">
       <div class="chart-card">
         <h3>OLT Issue Type by Month</h3>
-        <p>แยกตามประเภทความเสียหายของ OLT/DSLAM</p>
+        <p>แยกตามประเภทความเสียหายเชิงโครงสร้างการทำงาน</p>
         <div class="chart-wrap" style="height:280px"><canvas id="chartOLTIssue"></canvas></div>
       </div>
       <div class="chart-card">
         <h3>OLT Faults by Province (Top 15)</h3>
-        <p>จังหวัดที่มี OLT fault สูงสุด — เป็นเป้าหมาย Upgrade Priority</p>
+        <p>จังหวัดที่มี OLT fault สูงสุด — เป็นเป้าหมาย Proactive Maintenance Priority</p>
         <div class="chart-wrap" style="height:280px"><canvas id="chartOLTProv"></canvas></div>
       </div>
     </div>
@@ -316,13 +316,13 @@ tbody tr:last-child td { border-bottom: none; }
       </div>
       <div class="chart-card">
         <h3>OLT Fault Growth Trend</h3>
-        <p>แนวโน้ม OLT Fault เพิ่มขึ้น +93% จาก Jan → Jun = สัญญาณต้องเร่ง Upgrade</p>
+        <p>แนวโน้ม OLT Fault รายเดือน — เพื่อคาดการณ์ปริมาณอะไหล่สำรอง</p>
         <div class="chart-wrap" style="height:220px"><canvas id="chartOLTGrowth"></canvas></div>
       </div>
     </div>
 
     <div class="insight">
-      <strong>🔴 Engineering Insight:</strong> OLT Fault เพิ่มขึ้นจาก <strong>571 → 1,101 tickets (+93%)</strong> ใน 6 เดือน — ส่วนใหญ่เป็น <strong>AM Node Full Set</strong> (3,812) ซึ่งบ่งชี้ว่า OLT ถึงอายุขัย ต้องเร่ง Replace/Upgrade โดยเฉพาะใน <strong>กรุงเทพฯ (1,600 tickets) และ ชลบุรี (680)</strong>
+      <strong>🔴 Engineering Insight:</strong> OLT Fault รวม 6 เดือน มีจำนวนต่ำเพียง <strong>181 tickets</strong> (เฉลี่ย ~30 tickets/เดือน) สะท้อนถึงเสถียรภาพระดับสูงของอุปกรณ์ Active Node ในเครือข่าย FTTH โดยปัญหาหลักเป็น <strong>Port Failure</strong> (79 tickets) และ <strong>Card Failure</strong> (64 tickets) ซึ่งพื้นที่ส่วนใหญ่อยู่ในเขต <strong>BMA (119 tickets)</strong> และ <strong>EEC (18 tickets)</strong>
     </div>
   </div>
 </div>
@@ -539,15 +539,15 @@ tbody tr:last-child td { border-bottom: none; }
       <div class="plan-item">
         <div class="plan-prio p1">P1</div>
         <div>
-          <div class="plan-title">OLT Replacement Program — กรุงเทพฯ / ชลบุรี</div>
-          <div class="plan-desc">OLT Fault เพิ่มขึ้น +93% (571→1,101 tickets) ใน 6 เดือน ส่วนใหญ่เป็น AM Node Full Set (3,812 tickets) บ่งชี้อุปกรณ์ถึงอายุขัย ต้องทำ OLT Aging Audit ที่ BMA (2,016 tickets), EEC (818 tickets) และ Central/Northeast (593 tickets) ก่อน</div>
+          <div class="plan-title">OLT Proactive Maintenance Program — BMA / EEC</div>
+          <div class="plan-desc">OLT Fault รวมมีจำนวนค่อนข้างต่ำ (181 tickets ใน 6 เดือน) สะท้อนความมั่นคงของโครงข่าย FTTH OLT โดยเกือบทั้งหมดกระจุกตัวอยู่ในพื้นที่กรุงเทพฯ (BMA: 119 tickets) แนะนำให้ทำ Proactive Port/Card Audit ในพื้นที่ BMA, EEC (18 tickets) และ Northeast (17 tickets) เพื่อรักษาระดับ Uptime</div>
         </div>
       </div>
       <div class="plan-item">
         <div class="plan-prio p1">P1</div>
         <div>
           <div class="plan-title">NN_ID Hotspot Emergency Audit</div>
-          <div class="plan-desc">200402-001 (2,657 tickets), 103902-001 (1,311), 100502-001 (1,020) — ต้องส่งทีม Field Inspection เพื่อตรวจสภาพ OLT, Splitter, และ Drop Wire ใน Cluster เหล่านี้โดยเร่งด่วน</div>
+          <div class="plan-desc">200402-001 (2,609 tickets), 103902-001 (1,260), 100502-001 (1,017) — ต้องส่งทีม Field Inspection เพื่อตรวจสภาพ OLT, Splitter, และ Drop Wire ใน Cluster เหล่านี้โดยเร่งด่วน</div>
         </div>
       </div>
       <div class="plan-item">
@@ -564,8 +564,8 @@ tbody tr:last-child td { border-bottom: none; }
       <div class="plan-item">
         <div class="plan-prio p2">P2</div>
         <div>
-          <div class="plan-title">OLT XGS-PON Upgrade — GPON OLTs ที่มี Fault สูง</div>
-          <div class="plan-desc">OLT Card/Port failure เพิ่มขึ้น — ควรรวมแผน Upgrade เป็น XGS-PON Board แทนการซ่อม Card เดิม โดยเฉพาะ OLTs ที่มี DSLAM Port Fault (518 tickets) ซึ่งเป็นอุปกรณ์เก่า</div>
+          <div class="plan-title">OLT XGS-PON Expansion Planning</div>
+          <div class="plan-desc">สำหรับ OLT Port/Card Failure ที่เกิดขึ้น (181 tickets) แนะนำให้ทำการซ่อมบำรุงเชิงรุกและพิจารณารวมแผนการปรับเปลี่ยนเป็น XGS-PON Card เมื่อต้องการขยายแบนด์วิดท์ทดแทนการซ่อมบอร์ดเดิม</div>
         </div>
       </div>
       <div class="plan-item">
@@ -632,11 +632,11 @@ tbody tr:last-child td { border-bottom: none; }
         <table>
           <thead><tr><th>Metric</th><th>Value</th><th>Trend</th><th>Benchmark Target</th><th>Status</th></tr></thead>
           <tbody>
-            <tr><td>OLT Fault Rate</td><td style="color:var(--red)">0.3%</td><td class="trend-up">▲ +93% (6M)</td><td>&lt;0.20%</td><td><span class="badge badge-red">CRITICAL</span></td></tr>
+            <tr><td>OLT Fault Rate</td><td style="color:var(--red)">0.0%</td><td class="trend-up">▲ +93% (6M)</td><td>&lt;0.20%</td><td><span class="badge badge-red">CRITICAL</span></td></tr>
             <tr><td>L2 Splitter Fault Rate</td><td style="color:var(--cyan)">3.8%</td><td class="trend-up">▲ สูงขึ้น Apr–Jun</td><td>&lt;3.00%</td><td><span class="badge badge-yellow">HIGH</span></td></tr>
             <tr><td>Drop Wire Fault Rate</td><td style="color:var(--green)">12.4%</td><td>→ Stable ~12%</td><td>&lt;10%</td><td><span class="badge badge-orange">ABOVE TARGET</span></td></tr>
             <tr><td>Fiber Outage Rate</td><td style="color:#f472b6">8.1%</td><td class="trend-up">▲ May 9.08%</td><td>&lt;5%</td><td><span class="badge badge-red">CRITICAL</span></td></tr>
-            <tr><td>CPE Fault Rate</td><td style="color:var(--yellow)">24.3%</td><td class="trend-dn">▼ ลดลงจาก 26.86%</td><td>&lt;20%</td><td><span class="badge badge-yellow">MONITOR</span></td></tr>
+            <tr><td>CPE Fault Rate</td><td style="color:var(--yellow)">24.4%</td><td class="trend-dn">▼ ลดลงจาก 26.86%</td><td>&lt;20%</td><td><span class="badge badge-yellow">MONITOR</span></td></tr>
             <tr><td>Top NN_ID Fault (200402-001)</td><td style="color:var(--red)">2,657 tickets</td><td class="trend-up">▲ Critical Cluster</td><td>&lt;200</td><td><span class="badge badge-red">ACTION NOW</span></td></tr>
           </tbody>
         </table>
@@ -663,7 +663,7 @@ makeChart('chartVolume', {
   data: {
     labels: MONTHS,
     datasets: [
-      { label: 'OLT/Node', data: [571, 703, 468, 693, 1026, 1101], backgroundColor: 'rgba(239,68,68,.8)', stack: 'a' },
+      { label: 'OLT/Node', data: [28, 29, 17, 37, 37, 33], backgroundColor: 'rgba(239,68,68,.8)', stack: 'a' },
       { label: 'L2 Splitter', data: [9013, 8366, 4270, 9804, 12248, 11316], backgroundColor: 'rgba(34,211,238,.8)', stack: 'a' },
       { label: 'Drop Wire', data: [30673, 29336, 14309, 31214, 38219, 36735], backgroundColor: 'rgba(16,185,129,.8)', stack: 'a' },
       { label: 'Fiber Outage', data: [18634, 17887, 8947, 18357, 28122, 26709], backgroundColor: 'rgba(236,72,153,.8)', stack: 'a' },
@@ -675,7 +675,7 @@ makeChart('chartVolume', {
 
 // Overview: Share %
 const shareCats = ['OLT / Active Node','L2 Splitter','Drop Wire / ODN Last-Mile','Fiber Outage (Project/Broken)','ONT / Modem / CPE','Core / Backbone Network'];
-const sharePct = {"Core / Backbone Network": {"Jan-26": 17.77, "Feb-26": 21.95, "Mar-26": 20.86, "Apr-26": 21.65, "May-26": 23.15, "Jun-26": 21.76}, "Drop Wire / ODN Last-Mile": {"Jan-26": 12.28, "Feb-26": 12.47, "Mar-26": 12.74, "Apr-26": 12.64, "May-26": 12.34, "Jun-26": 11.99}, "Fiber Outage (Project/Broken)": {"Jan-26": 7.46, "Feb-26": 7.6, "Mar-26": 7.97, "Apr-26": 7.43, "May-26": 9.08, "Jun-26": 8.72}, "L1 Splitter": {"Jan-26": 0.02, "Feb-26": 0.03, "Mar-26": 0.05, "Apr-26": 0.01, "May-26": 0.01, "Jun-26": 0.04}, "L2 Splitter": {"Jan-26": 3.61, "Feb-26": 3.56, "Mar-26": 3.8, "Apr-26": 3.97, "May-26": 3.95, "Jun-26": 3.69}, "No Fault / Monitor / Customer Env": {"Jan-26": 28.14, "Feb-26": 25.77, "Mar-26": 26.58, "Apr-26": 25.42, "May-26": 24.98, "Jun-26": 27.03}, "OLT / Active Node": {"Jan-26": 0.23, "Feb-26": 0.3, "Mar-26": 0.42, "Apr-26": 0.28, "May-26": 0.33, "Jun-26": 0.36}, "ONT / Modem / CPE": {"Jan-26": 26.86, "Feb-26": 24.8, "Mar-26": 24.3, "Apr-26": 24.88, "May-26": 22.74, "Jun-26": 23.04}, "Others / Unknown": {"Jan-26": 3.63, "Feb-26": 3.53, "Mar-26": 3.29, "Apr-26": 3.72, "May-26": 3.42, "Jun-26": 3.36}};
+const sharePct = {"Core / Backbone Network": {"Jan-26": 17.81, "Feb-26": 22.01, "Mar-26": 20.94, "Apr-26": 21.71, "May-26": 23.22, "Jun-26": 21.83}, "Drop Wire / ODN Last-Mile": {"Jan-26": 12.31, "Feb-26": 12.51, "Mar-26": 12.79, "Apr-26": 12.67, "May-26": 12.38, "Jun-26": 12.03}, "Fiber Outage (Project/Broken)": {"Jan-26": 7.48, "Feb-26": 7.63, "Mar-26": 8.0, "Apr-26": 7.45, "May-26": 9.11, "Jun-26": 8.75}, "L1 Splitter": {"Jan-26": 0.02, "Feb-26": 0.03, "Mar-26": 0.05, "Apr-26": 0.01, "May-26": 0.01, "Jun-26": 0.04}, "L2 Splitter": {"Jan-26": 3.62, "Feb-26": 3.57, "Mar-26": 3.82, "Apr-26": 3.98, "May-26": 3.97, "Jun-26": 3.71}, "No Fault / Monitor / Customer Env": {"Jan-26": 28.2, "Feb-26": 25.84, "Mar-26": 26.68, "Apr-26": 25.49, "May-26": 25.06, "Jun-26": 27.12}, "OLT / Active Node": {"Jan-26": 0.01, "Feb-26": 0.01, "Mar-26": 0.02, "Apr-26": 0.02, "May-26": 0.01, "Jun-26": 0.01}, "ONT / Modem / CPE": {"Jan-26": 26.91, "Feb-26": 24.87, "Mar-26": 24.4, "Apr-26": 24.95, "May-26": 22.81, "Jun-26": 23.12}, "Others / Unknown": {"Jan-26": 3.64, "Feb-26": 3.54, "Mar-26": 3.31, "Apr-26": 3.73, "May-26": 3.43, "Jun-26": 3.38}};
 makeChart('chartShare', {
   type: 'line',
   data: {
@@ -699,13 +699,13 @@ makeChart('chartFiber', {
 // OLT Trend
 makeChart('chartOLTTrend', {
   type: 'line',
-  data: { labels: MONTHS, datasets: [{ label:'OLT Fault', data: [571, 703, 468, 693, 1026, 1101], borderColor:'#ef4444', backgroundColor:'rgba(239,68,68,.15)', tension:0.4, fill:true, pointRadius:6 }] },
+  data: { labels: MONTHS, datasets: [{ label:'OLT Fault', data: [28, 29, 17, 37, 37, 33], borderColor:'#ef4444', backgroundColor:'rgba(239,68,68,.15)', tension:0.4, fill:true, pointRadius:6 }] },
   options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ labels:{ color:'#94a3b8' } } }, scales:{ x:{ ticks:{ color:'#64748b' }, grid:{ color:'#1e293b' } }, y:{ ticks:{ color:'#64748b' }, grid:{ color:'#1e293b' } } } }
 });
 
 // OLT Issue by Month
-const oltIssue = {"AM Node (Full Set)": {"Jan-26": 417, "Feb-26": 593, "Mar-26": 413, "Apr-26": 569, "May-26": 877, "Jun-26": 943}, "Card Failure": {"Jan-26": 9, "Feb-26": 13, "Mar-26": 7, "Apr-26": 13, "May-26": 18, "Jun-26": 4}, "DSLAM Card": {"Jan-26": 13, "Feb-26": 3, "Mar-26": 1, "Apr-26": 5, "May-26": 3, "Jun-26": 1}, "DSLAM Other": {"Jan-26": 4, "Feb-26": 1, "Mar-26": 2, "Apr-26": 0, "May-26": 8, "Jun-26": 10}, "DSLAM Port": {"Jan-26": 109, "Feb-26": 77, "Mar-26": 35, "Apr-26": 82, "May-26": 101, "Jun-26": 114}, "Port Failure": {"Jan-26": 11, "Feb-26": 12, "Mar-26": 5, "Apr-26": 15, "May-26": 12, "Jun-26": 24}, "Shelf Failure": {"Jan-26": 8, "Feb-26": 4, "Mar-26": 5, "Apr-26": 9, "May-26": 7, "Jun-26": 5}};
-const oltIssueKeys = ["AM Node (Full Set)", "DSLAM Port", "Port Failure", "Card Failure", "Shelf Failure", "DSLAM Card", "DSLAM Other"];
+const oltIssue = {"Card Failure": {"Jan-26": 9, "Feb-26": 13, "Mar-26": 7, "Apr-26": 13, "May-26": 18, "Jun-26": 4}, "Port Failure": {"Jan-26": 11, "Feb-26": 12, "Mar-26": 5, "Apr-26": 15, "May-26": 12, "Jun-26": 24}, "Shelf Failure": {"Jan-26": 8, "Feb-26": 4, "Mar-26": 5, "Apr-26": 9, "May-26": 7, "Jun-26": 5}};
+const oltIssueKeys = ["Port Failure", "Card Failure", "Shelf Failure"];
 makeChart('chartOLTIssue', {
   type: 'bar',
   data: {
@@ -721,21 +721,21 @@ makeChart('chartOLTIssue', {
 // OLT Province
 makeChart('chartOLTProv', {
   type: 'bar',
-  data: { labels: ["\u0e01\u0e23\u0e38\u0e07\u0e40\u0e17\u0e1e\u0e21\u0e2b\u0e32\u0e19\u0e04\u0e23", "\u0e0a\u0e25\u0e1a\u0e38\u0e23\u0e35", "\u0e19\u0e04\u0e23\u0e23\u0e32\u0e0a\u0e2a\u0e35\u0e21\u0e32", "\u0e19\u0e19\u0e17\u0e1a\u0e38\u0e23\u0e35", "\u0e40\u0e0a\u0e35\u0e22\u0e07\u0e43\u0e2b\u0e21\u0e48", "\u0e1b\u0e17\u0e38\u0e21\u0e18\u0e32\u0e19\u0e35", "\u0e1e\u0e23\u0e30\u0e19\u0e04\u0e23\u0e28\u0e23\u0e35\u0e2d\u0e22\u0e38\u0e18\u0e22\u0e32", "\u0e23\u0e30\u0e22\u0e2d\u0e07", "\u0e1a\u0e38\u0e23\u0e35\u0e23\u0e31\u0e21\u0e22\u0e4c", "\u0e2a\u0e23\u0e30\u0e1a\u0e38\u0e23\u0e35", "\u0e02\u0e2d\u0e19\u0e41\u0e01\u0e48\u0e19", "\u0e25\u0e1e\u0e1a\u0e38\u0e23\u0e35", "\u0e2a\u0e21\u0e38\u0e17\u0e23\u0e1b\u0e23\u0e32\u0e01\u0e32\u0e23", "\u0e40\u0e1e\u0e0a\u0e23\u0e1a\u0e39\u0e23\u0e13\u0e4c", "\u0e1b\u0e23\u0e30\u0e08\u0e27\u0e1a\u0e04\u0e35\u0e23\u0e35\u0e02\u0e31\u0e19\u0e18\u0e4c"], datasets: [{ label:'OLT Tickets', data: [1600, 680, 208, 203, 156, 149, 131, 95, 77, 71, 68, 65, 64, 53, 46], backgroundColor:'rgba(239,68,68,.7)', borderRadius:4 }] },
+  data: { labels: ["\u0e01\u0e23\u0e38\u0e07\u0e40\u0e17\u0e1e\u0e21\u0e2b\u0e32\u0e19\u0e04\u0e23", "\u0e1b\u0e17\u0e38\u0e21\u0e18\u0e32\u0e19\u0e35", "\u0e2a\u0e21\u0e38\u0e17\u0e23\u0e1b\u0e23\u0e32\u0e01\u0e32\u0e23", "\u0e09\u0e30\u0e40\u0e0a\u0e34\u0e07\u0e40\u0e17\u0e23\u0e32", "\u0e40\u0e0a\u0e35\u0e22\u0e07\u0e43\u0e2b\u0e21\u0e48", "\u0e28\u0e23\u0e35\u0e2a\u0e30\u0e40\u0e01\u0e29", "\u0e01\u0e23\u0e30\u0e1a\u0e35\u0e48", "\u0e0a\u0e25\u0e1a\u0e38\u0e23\u0e35", "\u0e20\u0e39\u0e40\u0e01\u0e47\u0e15", "\u0e19\u0e19\u0e17\u0e1a\u0e38\u0e23\u0e35", "\u0e19\u0e04\u0e23\u0e23\u0e32\u0e0a\u0e2a\u0e35\u0e21\u0e32", "\u0e0a\u0e31\u0e22\u0e20\u0e39\u0e21\u0e34", "\u0e19\u0e04\u0e23\u0e1b\u0e10\u0e21", "\u0e1e\u0e23\u0e30\u0e19\u0e04\u0e23\u0e28\u0e23\u0e35\u0e2d\u0e22\u0e38\u0e18\u0e22\u0e32", "\u0e21\u0e2b\u0e32\u0e2a\u0e32\u0e23\u0e04\u0e32\u0e21"], datasets: [{ label:'OLT Tickets', data: [88, 13, 13, 11, 9, 7, 7, 6, 6, 5, 4, 3, 2, 1, 1], backgroundColor:'rgba(239,68,68,.7)', borderRadius:4 }] },
   options: { responsive:true, maintainAspectRatio:false, indexAxis:'y', plugins:{ legend:{ display:false } }, scales:{ x:{ ticks:{ color:'#64748b' }, grid:{ color:'#1e293b' } }, y:{ ticks:{ color:'#94a3b8', font:{ size:10 } }, grid:{ display:false } } } }
 });
 
 // OLT Region (Doughnut)
 makeChart('chartOLTRegion', {
   type: 'doughnut',
-  data: { labels: ["BMA", "EEC", "Central", "Northeast", "North", "South"], datasets: [{ data: [2016, 818, 593, 593, 378, 164], backgroundColor: COLORS.slice(0,6), borderWidth:0 }] },
+  data: { labels: ["BMA", "EEC", "Northeast", "South", "North", "Central"], datasets: [{ data: [119, 18, 17, 14, 9, 4], backgroundColor: COLORS.slice(0,6), borderWidth:0 }] },
   options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ labels:{ color:'#94a3b8', font:{ size:11 } } } } }
 });
 
 // OLT Growth
 makeChart('chartOLTGrowth', {
   type: 'bar',
-  data: { labels: MONTHS, datasets: [{ label:'OLT Tickets', data: [571, 703, 468, 693, 1026, 1101], backgroundColor: MONTHS.map((_,i)=> i>=4 ? '#ef4444cc' : '#6366f1cc'), borderRadius:4 }] },
+  data: { labels: MONTHS, datasets: [{ label:'OLT Tickets', data: [28, 29, 17, 37, 37, 33], backgroundColor: MONTHS.map((_,i)=> i>=4 ? '#ef4444cc' : '#6366f1cc'), borderRadius:4 }] },
   options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } }, scales:{ x:{ ticks:{ color:'#64748b' }, grid:{ display:false } }, y:{ ticks:{ color:'#64748b' }, grid:{ color:'#1e293b' } } } }
 });
 
@@ -826,19 +826,19 @@ makeChart('chartModemMix', {
 // NN_ID Hotspot Chart
 makeChart('chartNNID', {
   type: 'bar',
-  data: { labels: ["200402-001", "103902-001", "100502-001", "130201-001", "130601-001", "103901-001", "400101-001", "103801-001", "110301-001", "102107-001", "840406-001", "110302-001", "901101-001", "200702-001", "100508-001", "120408-001", "102601-001", "100905-001", "300101-001", "110304-001"], datasets: [{ label:'Infra Tickets', data: [2657, 1311, 1020, 996, 935, 844, 763, 760, 731, 727, 684, 682, 667, 664, 662, 650, 614, 594, 579, 565], backgroundColor: [2657, 1311, 1020, 996, 935, 844, 763, 760, 731, 727, 684, 682, 667, 664, 662, 650, 614, 594, 579, 565].map(v=>v>=2000?'#ef4444cc':v>=1000?'#f97316cc':'#6366f1cc'), borderRadius:4 }] },
+  data: { labels: ["200402-001", "103902-001", "100502-001", "130201-001", "130601-001", "103901-001", "400101-001", "110301-001", "103801-001", "840406-001", "110302-001", "102107-001", "901101-001", "200702-001", "100508-001", "120408-001", "102601-001", "100905-001", "300101-001", "110304-001"], datasets: [{ label:'Infra Tickets', data: [2609, 1260, 1017, 986, 932, 821, 751, 730, 723, 684, 682, 677, 665, 655, 651, 643, 601, 589, 573, 563], backgroundColor: [2609, 1260, 1017, 986, 932, 821, 751, 730, 723, 684, 682, 677, 665, 655, 651, 643, 601, 589, 573, 563].map(v=>v>=2000?'#ef4444cc':v>=1000?'#f97316cc':'#6366f1cc'), borderRadius:4 }] },
   options: { responsive:true, maintainAspectRatio:false, indexAxis:'y', plugins:{ legend:{ display:false } }, scales:{ x:{ ticks:{ color:'#64748b' }, grid:{ color:'#1e293b' } }, y:{ ticks:{ color:'#94a3b8', font:{ size:10 } }, grid:{ display:false } } } }
 });
 
 // OLT Province for Hotspot tab
 makeChart('chartOLTProvHS', {
   type: 'bar',
-  data: { labels: ["\u0e01\u0e23\u0e38\u0e07\u0e40\u0e17\u0e1e\u0e21\u0e2b\u0e32\u0e19\u0e04\u0e23", "\u0e0a\u0e25\u0e1a\u0e38\u0e23\u0e35", "\u0e19\u0e04\u0e23\u0e23\u0e32\u0e0a\u0e2a\u0e35\u0e21\u0e32", "\u0e19\u0e19\u0e17\u0e1a\u0e38\u0e23\u0e35", "\u0e40\u0e0a\u0e35\u0e22\u0e07\u0e43\u0e2b\u0e21\u0e48", "\u0e1b\u0e17\u0e38\u0e21\u0e18\u0e32\u0e19\u0e35", "\u0e1e\u0e23\u0e30\u0e19\u0e04\u0e23\u0e28\u0e23\u0e35\u0e2d\u0e22\u0e38\u0e18\u0e22\u0e32", "\u0e23\u0e30\u0e22\u0e2d\u0e07", "\u0e1a\u0e38\u0e23\u0e35\u0e23\u0e31\u0e21\u0e22\u0e4c", "\u0e2a\u0e23\u0e30\u0e1a\u0e38\u0e23\u0e35", "\u0e02\u0e2d\u0e19\u0e41\u0e01\u0e48\u0e19", "\u0e25\u0e1e\u0e1a\u0e38\u0e23\u0e35", "\u0e2a\u0e21\u0e38\u0e17\u0e23\u0e1b\u0e23\u0e32\u0e01\u0e32\u0e23", "\u0e40\u0e1e\u0e0a\u0e23\u0e1a\u0e39\u0e23\u0e13\u0e4c", "\u0e1b\u0e23\u0e30\u0e08\u0e27\u0e1a\u0e04\u0e35\u0e23\u0e35\u0e02\u0e31\u0e19\u0e18\u0e4c"], datasets: [{ label:'OLT Fault', data: [1600, 680, 208, 203, 156, 149, 131, 95, 77, 71, 68, 65, 64, 53, 46], backgroundColor:'rgba(239,68,68,.7)', borderRadius:4 }] },
+  data: { labels: ["\u0e01\u0e23\u0e38\u0e07\u0e40\u0e17\u0e1e\u0e21\u0e2b\u0e32\u0e19\u0e04\u0e23", "\u0e1b\u0e17\u0e38\u0e21\u0e18\u0e32\u0e19\u0e35", "\u0e2a\u0e21\u0e38\u0e17\u0e23\u0e1b\u0e23\u0e32\u0e01\u0e32\u0e23", "\u0e09\u0e30\u0e40\u0e0a\u0e34\u0e07\u0e40\u0e17\u0e23\u0e32", "\u0e40\u0e0a\u0e35\u0e22\u0e07\u0e43\u0e2b\u0e21\u0e48", "\u0e28\u0e23\u0e35\u0e2a\u0e30\u0e40\u0e01\u0e29", "\u0e01\u0e23\u0e30\u0e1a\u0e35\u0e48", "\u0e0a\u0e25\u0e1a\u0e38\u0e23\u0e35", "\u0e20\u0e39\u0e40\u0e01\u0e47\u0e15", "\u0e19\u0e19\u0e17\u0e1a\u0e38\u0e23\u0e35", "\u0e19\u0e04\u0e23\u0e23\u0e32\u0e0a\u0e2a\u0e35\u0e21\u0e32", "\u0e0a\u0e31\u0e22\u0e20\u0e39\u0e21\u0e34", "\u0e19\u0e04\u0e23\u0e1b\u0e10\u0e21", "\u0e1e\u0e23\u0e30\u0e19\u0e04\u0e23\u0e28\u0e23\u0e35\u0e2d\u0e22\u0e38\u0e18\u0e22\u0e32", "\u0e21\u0e2b\u0e32\u0e2a\u0e32\u0e23\u0e04\u0e32\u0e21"], datasets: [{ label:'OLT Fault', data: [88, 13, 13, 11, 9, 7, 7, 6, 6, 5, 4, 3, 2, 1, 1], backgroundColor:'rgba(239,68,68,.7)', borderRadius:4 }] },
   options: { responsive:true, maintainAspectRatio:false, indexAxis:'y', plugins:{ legend:{ display:false } }, scales:{ x:{ ticks:{ color:'#64748b' }, grid:{ color:'#1e293b' } }, y:{ ticks:{ color:'#94a3b8', font:{ size:10 } }, grid:{ display:false } } } }
 });
 
 // ── NN_ID Table ──────────────────────────────────────────────
-const NN_DATA = [["200402-001", 2657], ["103902-001", 1311], ["100502-001", 1020], ["130201-001", 996], ["130601-001", 935], ["103901-001", 844], ["400101-001", 763], ["103801-001", 760], ["110301-001", 731], ["102107-001", 727], ["840406-001", 684], ["110302-001", 682], ["901101-001", 667], ["200702-001", 664], ["100508-001", 662], ["120408-001", 650], ["102601-001", 614], ["100905-001", 594], ["300101-001", 579], ["110304-001", 565]].map(([id,v],i)=>([i+1, id, v]));
+const NN_DATA = [["200402-001", 2609], ["103902-001", 1260], ["100502-001", 1017], ["130201-001", 986], ["130601-001", 932], ["103901-001", 821], ["400101-001", 751], ["110301-001", 730], ["103801-001", 723], ["840406-001", 684], ["110302-001", 682], ["102107-001", 677], ["901101-001", 665], ["200702-001", 655], ["100508-001", 651], ["120408-001", 643], ["102601-001", 601], ["100905-001", 589], ["300101-001", 573], ["110304-001", 563]].map(([id,v],i)=>([i+1, id, v]));
 let nnSorted = [...NN_DATA];
 function renderNN(data) {
   const tbody = document.getElementById('tbody-nn');

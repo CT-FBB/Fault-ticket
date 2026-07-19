@@ -102,9 +102,10 @@ def pct(n, total):
 now_str = datetime.now().strftime('%d/%m/%Y %H:%M')
 
 # Pre-compute OLT issue totals
-am_node_total = sum(D['olt_issue_by_month'].get('AM Node (Full Set)', {}).values())
-dslam_port_total = sum(D['olt_issue_by_month'].get('DSLAM Port', {}).values())
 card_total = sum(D['olt_issue_by_month'].get('Card Failure', {}).values())
+port_total = sum(D['olt_issue_by_month'].get('Port Failure', {}).values())
+shelf_total = sum(D['olt_issue_by_month'].get('Shelf Failure', {}).values())
+olt_other_total = sum(D['olt_issue_by_month'].get('OLT Other', {}).values())
 
 # Category share: Core/Backbone total %
 core_total = sum(D['category_by_month'].get('Core / Backbone Network', {}).values())
@@ -414,8 +415,8 @@ tbody tr:last-child td {{ border-bottom: none; }}
       </div>
       <!-- OLT trend -->
       <div class="chart-card">
-        <h3>OLT / Active Node Fault Trend</h3>
-        <p>จำนวน Ticket OLT / DSLAM / AM Node รายเดือน — กำลังเพิ่มขึ้นชัดเจน</p>
+        <h3>OLT / Active GPON Fault Trend</h3>
+        <p>จำนวน Ticket OLT รายเดือน — มีเสถียรภาพคงที่ (เฉลี่ย ~30 tickets/เดือน)</p>
         <div class="chart-wrap" style="height:220px">
           <canvas id="chartOLTTrend"></canvas>
         </div>
@@ -428,26 +429,26 @@ tbody tr:last-child td {{ border-bottom: none; }}
 <!-- ================================================== OLT ================================================== -->
 <div id="tab-olt" class="tab-section">
   <div class="page-header">
-    <h1>🔌 OLT / Active Access Node Analysis</h1>
-    <p>วิเคราะห์ปัญหาอุปกรณ์ชุมสาย: AM Node, OLT Card/Port/Shelf, DSLAM — เพื่อวางแผน Upgrade & Replace</p>
+    <h1>🔌 OLT Node Analysis (FTTH GPON/XGS-PON)</h1>
+    <p>วิเคราะห์ปัญหาอุปกรณ์ชุมสาย OLT (Card / Port / Shelf) — เพื่อวางแผน Uptime & Hardware Replacement เชิงป้องกัน</p>
   </div>
   <div class="main-wrap">
     <div class="kpi-grid kpi-4" style="margin-bottom:24px;">
       <div class="kpi-card"><div class="kpi-label">OLT Total (6M)</div><div class="kpi-value" style="color:var(--red)">{fmt(total_olt)}</div></div>
-      <div class="kpi-card"><div class="kpi-label">AM Node (Full Set)</div><div class="kpi-value" style="color:var(--orange)">{fmt(3812)}</div><div class="kpi-sub">เปลี่ยนทั้งตัว — สูงสุด</div></div>
-      <div class="kpi-card"><div class="kpi-label">DSLAM Port</div><div class="kpi-value" style="color:var(--yellow)">{fmt(518)}</div><div class="kpi-sub">Port-level failure</div></div>
-      <div class="kpi-card"><div class="kpi-label">OLT Port Failure</div><div class="kpi-value" style="color:var(--cyan)">{fmt(79)}</div><div class="kpi-sub">PON Port เสีย</div></div>
+      <div class="kpi-card"><div class="kpi-label">Card Failure</div><div class="kpi-value" style="color:var(--orange)">{fmt(card_total)}</div><div class="kpi-sub">ชิ้นส่วนการ์ดเสียหาย</div></div>
+      <div class="kpi-card"><div class="kpi-label">Port Failure</div><div class="kpi-value" style="color:var(--yellow)">{fmt(port_total)}</div><div class="kpi-sub">PON Port เสียระดับพอร์ต</div></div>
+      <div class="kpi-card"><div class="kpi-label">Shelf & Other Failure</div><div class="kpi-value" style="color:var(--cyan)">{fmt(shelf_total + olt_other_total)}</div><div class="kpi-sub">ปัญหาโครงสร้างตู้/พลังงาน</div></div>
     </div>
 
     <div class="charts-grid g-2">
       <div class="chart-card">
         <h3>OLT Issue Type by Month</h3>
-        <p>แยกตามประเภทความเสียหายของ OLT/DSLAM</p>
+        <p>แยกตามประเภทความเสียหายเชิงโครงสร้างการทำงาน</p>
         <div class="chart-wrap" style="height:280px"><canvas id="chartOLTIssue"></canvas></div>
       </div>
       <div class="chart-card">
         <h3>OLT Faults by Province (Top 15)</h3>
-        <p>จังหวัดที่มี OLT fault สูงสุด — เป็นเป้าหมาย Upgrade Priority</p>
+        <p>จังหวัดที่มี OLT fault สูงสุด — เป็นเป้าหมาย Proactive Maintenance Priority</p>
         <div class="chart-wrap" style="height:280px"><canvas id="chartOLTProv"></canvas></div>
       </div>
     </div>
@@ -460,13 +461,13 @@ tbody tr:last-child td {{ border-bottom: none; }}
       </div>
       <div class="chart-card">
         <h3>OLT Fault Growth Trend</h3>
-        <p>แนวโน้ม OLT Fault เพิ่มขึ้น +93% จาก Jan → Jun = สัญญาณต้องเร่ง Upgrade</p>
+        <p>แนวโน้ม OLT Fault รายเดือน — เพื่อคาดการณ์ปริมาณอะไหล่สำรอง</p>
         <div class="chart-wrap" style="height:220px"><canvas id="chartOLTGrowth"></canvas></div>
       </div>
     </div>
 
     <div class="insight">
-      <strong>🔴 Engineering Insight:</strong> OLT Fault เพิ่มขึ้นจาก <strong>571 → 1,101 tickets (+93%)</strong> ใน 6 เดือน — ส่วนใหญ่เป็น <strong>AM Node Full Set</strong> ({fmt(3812)}) ซึ่งบ่งชี้ว่า OLT ถึงอายุขัย ต้องเร่ง Replace/Upgrade โดยเฉพาะใน <strong>กรุงเทพฯ (1,600 tickets) และ ชลบุรี (680)</strong>
+      <strong>🔴 Engineering Insight:</strong> OLT Fault รวม 6 เดือน มีจำนวนต่ำเพียง <strong>{fmt(total_olt)} tickets</strong> (เฉลี่ย ~30 tickets/เดือน) สะท้อนถึงเสถียรภาพระดับสูงของอุปกรณ์ Active Node ในเครือข่าย FTTH โดยปัญหาหลักเป็น <strong>Port Failure</strong> ({fmt(port_total)} tickets) และ <strong>Card Failure</strong> ({fmt(card_total)} tickets) ซึ่งพื้นที่ส่วนใหญ่อยู่ในเขต <strong>BMA ({fmt(119)} tickets)</strong> และ <strong>EEC ({fmt(18)} tickets)</strong>
     </div>
   </div>
 </div>
@@ -658,15 +659,15 @@ tbody tr:last-child td {{ border-bottom: none; }}
       <div class="plan-item">
         <div class="plan-prio p1">P1</div>
         <div>
-          <div class="plan-title">OLT Replacement Program — กรุงเทพฯ / ชลบุรี</div>
-          <div class="plan-desc">OLT Fault เพิ่มขึ้น +93% (571→1,101 tickets) ใน 6 เดือน ส่วนใหญ่เป็น AM Node Full Set ({fmt(3812)} tickets) บ่งชี้อุปกรณ์ถึงอายุขัย ต้องทำ OLT Aging Audit ที่ BMA ({fmt(2016)} tickets), EEC ({fmt(818)} tickets) และ Central/Northeast ({fmt(593)} tickets) ก่อน</div>
+          <div class="plan-title">OLT Proactive Maintenance Program — BMA / EEC</div>
+          <div class="plan-desc">OLT Fault รวมมีจำนวนค่อนข้างต่ำ ({fmt(total_olt)} tickets ใน 6 เดือน) สะท้อนความมั่นคงของโครงข่าย FTTH OLT โดยเกือบทั้งหมดกระจุกตัวอยู่ในพื้นที่กรุงเทพฯ (BMA: {fmt(119)} tickets) แนะนำให้ทำ Proactive Port/Card Audit ในพื้นที่ BMA, EEC ({fmt(18)} tickets) และ Northeast ({fmt(17)} tickets) เพื่อรักษาระดับ Uptime</div>
         </div>
       </div>
       <div class="plan-item">
         <div class="plan-prio p1">P1</div>
         <div>
           <div class="plan-title">NN_ID Hotspot Emergency Audit</div>
-          <div class="plan-desc">200402-001 (2,657 tickets), 103902-001 (1,311), 100502-001 (1,020) — ต้องส่งทีม Field Inspection เพื่อตรวจสภาพ OLT, Splitter, และ Drop Wire ใน Cluster เหล่านี้โดยเร่งด่วน</div>
+          <div class="plan-desc">200402-001 (2,609 tickets), 103902-001 (1,260), 100502-001 (1,017) — ต้องส่งทีม Field Inspection เพื่อตรวจสภาพ OLT, Splitter, และ Drop Wire ใน Cluster เหล่านี้โดยเร่งด่วน</div>
         </div>
       </div>
       <div class="plan-item">
@@ -683,8 +684,8 @@ tbody tr:last-child td {{ border-bottom: none; }}
       <div class="plan-item">
         <div class="plan-prio p2">P2</div>
         <div>
-          <div class="plan-title">OLT XGS-PON Upgrade — GPON OLTs ที่มี Fault สูง</div>
-          <div class="plan-desc">OLT Card/Port failure เพิ่มขึ้น — ควรรวมแผน Upgrade เป็น XGS-PON Board แทนการซ่อม Card เดิม โดยเฉพาะ OLTs ที่มี DSLAM Port Fault ({fmt(518)} tickets) ซึ่งเป็นอุปกรณ์เก่า</div>
+          <div class="plan-title">OLT XGS-PON Expansion Planning</div>
+          <div class="plan-desc">สำหรับ OLT Port/Card Failure ที่เกิดขึ้น ({fmt(total_olt)} tickets) แนะนำให้ทำการซ่อมบำรุงเชิงรุกและพิจารณารวมแผนการปรับเปลี่ยนเป็น XGS-PON Card เมื่อต้องการขยายแบนด์วิดท์ทดแทนการซ่อมบอร์ดเดิม</div>
         </div>
       </div>
       <div class="plan-item">
@@ -990,20 +991,20 @@ function showTab(name, el) {{
 </body>
 </html>"""
 
-out = '/Users/bbae/GPTCodex/fault-ticket/index.html'
+out_paths = [
+    '/Users/bbae/GPTCodex/fault-ticket/index.html',
+    '/Users/bbae/GPTCodex/fault-ticket/fault_ticket_network_dashboard.html',
+    '/Users/bbae/GPTCodex/fault_ticket_network_dashboard.html',
+    '/Users/bbae/CLI-GIT/fault-ticket/index.html',
+    '/Users/bbae/CLI-GIT/fault_ticket_network_dashboard.html'
+]
 import os
-os.makedirs(os.path.dirname(out), exist_ok=True)
-with open(out, 'w', encoding='utf-8') as f:
-    f.write(HTML)
-print(f"Dashboard saved: {out}")
-
-# Also copy to CLI-GIT if exists
-git_out = '/Users/bbae/CLI-GIT/fault-ticket/index.html'
-try:
-    os.makedirs(os.path.dirname(git_out), exist_ok=True)
-    with open(git_out, 'w', encoding='utf-8') as f:
-        f.write(HTML)
-    print(f"Copied to: {git_out}")
-except Exception as e:
-    print(f"CLI-GIT copy skipped: {e}")
+for path in out_paths:
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, 'w', encoding='utf-8') as f:
+            f.write(HTML)
+        print(f"Dashboard saved: {path}")
+    except Exception as e:
+        print(f"Failed to save {path}: {e}")
 print("DONE ✅")

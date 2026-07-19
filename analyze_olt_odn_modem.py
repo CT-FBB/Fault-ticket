@@ -143,6 +143,11 @@ def load_month(month_label, path):
     if 'FAULT_DISPO_DESC_1' not in df.columns and 'FAULT_DISPO_DESC_1_MST' in df.columns:
         df['FAULT_DISPO_DESC_1'] = df['FAULT_DISPO_DESC_1_MST']
     df['FAULT_DISPO_DESC_1'] = df['FAULT_DISPO_DESC_1'].fillna('UNKNOWN')
+    
+    # Filter out FTTC/FTTB (AM NODE and DSLAM)
+    mask_fttc = df['FAULT_DISPO_DESC_1'].str.upper().str.contains('AM NODE|DSLAM', na=False)
+    df = df[~mask_fttc].copy()
+    
     df['Category'] = df['FAULT_DISPO_DESC_1'].apply(classify)
     df['Is_OLT'] = df['Category'] == 'OLT / Active Node'
     df['Is_ODN_L1'] = df['Category'] == 'L1 Splitter'
@@ -150,7 +155,7 @@ def load_month(month_label, path):
     df['Is_Drop'] = df['Category'] == 'Drop Wire / ODN Last-Mile'
     df['Is_Modem'] = df['Category'] == 'ONT / Modem / CPE'
     df['Is_Fiber'] = df['Category'] == 'Fiber Outage (Project/Broken)'
-    print(f"    -> {len(df):,} rows", flush=True)
+    print(f"    -> {len(df):,} rows (after FTTC/FTTB filter)", flush=True)
     return df
 
 def main():
