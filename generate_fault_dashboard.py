@@ -9,6 +9,41 @@ from datetime import datetime
 with open('/Users/bbae/GPTCodex/fault-ticket/network_eng_analysis.json', encoding='utf-8') as f:
     D = json.load(f)
 
+# Load AREA_SCAB mapping if available for resolving human-readable SCAB area names
+scab_map = {}
+path_scab = "/Users/bbae/GPTCodex/AREA_SCAB.xlsx"
+if os.path.exists(path_scab):
+    try:
+        import pandas as pd
+        df_scab = pd.read_excel(path_scab, sheet_name="Export Worksheet")
+        df_scab['clean_code'] = df_scab['AREA_CODE'].dropna().astype(str).str.split('.').str[0]
+        df_scab['has_local'] = df_scab['LOCAL_NAME'].notna()
+        df_scab_sorted = df_scab.sort_values(by='has_local', ascending=False)
+        df_scab_unique = df_scab_sorted.drop_duplicates(subset=['clean_code'])
+        scab_map = df_scab_unique.set_index('clean_code')[['AREA_NAME', 'LOCAL_NAME']].to_dict('index')
+    except Exception as e:
+        print(f"Warning: Could not load {path_scab}: {e}")
+
+def resolve_scab(code_str):
+    code_str = str(code_str).split('.')[0].strip()
+    for length in [12, 10, 8, 6, 4]:
+        sub_code = code_str[:length]
+        match = scab_map.get(sub_code)
+        if match:
+            local = match.get('LOCAL_NAME')
+            eng = match.get('AREA_NAME')
+            is_local_nan = pd.isna(local) or str(local).lower() == 'nan' if 'pd' in globals() else True
+            is_eng_nan = pd.isna(eng) or str(eng).lower() == 'nan' if 'pd' in globals() else True
+            if not is_local_nan and not is_eng_nan:
+                return f"{local} ({eng})"
+            elif not is_local_nan:
+                return str(local)
+            elif not is_eng_nan:
+                return str(eng)
+            else:
+                return f"Area {sub_code}"
+    return "Unknown Area"
+
 def badge_risk(v):
     if v >= 500: return '<span class="badge badge-red">CRITICAL</span>'
     elif v >= 300: return '<span class="badge badge-yellow">HIGH</span>'
@@ -124,7 +159,8 @@ scab_top = list(seen_scab.items())[:15]
 # Pre-build SCAB table rows
 scab_rows_html = ''
 for k, v in scab_top:
-    scab_rows_html += f'<tr><td><b>{k}</b></td><td style="color:var(--orange);font-weight:700">{fmt(v)}</td><td>{badge_risk(v)}</td></tr>\n'
+    area_name = resolve_scab(k)
+    scab_rows_html += f'<tr><td><b>{area_name}</b></td><td style="color:var(--orange);font-weight:700">{fmt(v)}</td><td>{badge_risk(v)}</td></tr>\n'
 
 # Pre-build modem table header months
 modem_month_headers = ''.join(f'<th>{m}</th>' for m in months)
@@ -524,7 +560,7 @@ tbody tr:last-child td {{ border-bottom: none; }}
       <div class="table-wrap">
         <table>
           <thead><tr>
-            <th>SCAB Code</th><th>Total ODN Tickets</th><th>Risk Level</th>
+            <th>Area Name (Thai - Eng)</th><th>Total ODN Tickets</th><th>Risk Level</th>
           </tr></thead>
           <tbody>
             {scab_rows_html}
@@ -699,7 +735,7 @@ tbody tr:last-child td {{ border-bottom: none; }}
         <div class="plan-prio p2">P2</div>
         <div>
           <div class="plan-title">Drop Wire Preventive Replacement Program</div>
-          <div class="plan-desc">Drop Wire สูงสุด {fmt(total_drop)} tickets — SCAB 200402010000 (1,029 tickets) ต้องทำ Proactive Drop Wire Replacement โดยใช้ Flat Drop Cable แทนการซ่อมซ้ำ</div>
+          <div class="plan-desc">Drop Wire สูงสุด {fmt(total_drop)} tickets — ในพื้นที่ <b>{resolve_scab('200402010000')}</b> (1,029 tickets) ต้องทำ Proactive Drop Wire Replacement โดยใช้ Flat Drop Cable แทนการซ่อมซ้ำ</div>
         </div>
       </div>
       <div class="plan-item">
