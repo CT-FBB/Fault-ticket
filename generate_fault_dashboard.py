@@ -410,7 +410,7 @@ tbody tr:last-child td {{ border-bottom: none; }}
     <div class="kpi-grid kpi-4" style="margin-bottom:24px;">
       <div class="kpi-card">
         <div class="kpi-label">Fiber Outage (Project/Broken)</div>
-        <div class="kpi-value" style="color:#f472b6">{fmt(total_fiber)}</div>
+        <div class="kpi-value" style="color:var(--pink)">{fmt(total_fiber)}</div>
         <div class="kpi-sub">{pct(total_fiber,total_tickets)}% | สายหลักขาด</div>
       </div>
       <div class="kpi-card">
@@ -800,7 +800,7 @@ tbody tr:last-child td {{ border-bottom: none; }}
             <tr><td>OLT Fault Rate</td><td style="color:var(--red)">{pct(total_olt,total_tickets)}%</td><td class="trend-up">▲ +93% (6M)</td><td>&lt;0.20%</td><td><span class="badge badge-red">CRITICAL</span></td></tr>
             <tr><td>L2 Splitter Fault Rate</td><td style="color:var(--cyan)">{pct(total_l2,total_tickets)}%</td><td class="trend-up">▲ สูงขึ้น Apr–Jun</td><td>&lt;3.00%</td><td><span class="badge badge-yellow">HIGH</span></td></tr>
             <tr><td>Drop Wire Fault Rate</td><td style="color:var(--green)">{pct(total_drop,total_tickets)}%</td><td>→ Stable ~12%</td><td>&lt;10%</td><td><span class="badge badge-orange">ABOVE TARGET</span></td></tr>
-            <tr><td>Fiber Outage Rate</td><td style="color:#f472b6">{pct(total_fiber,total_tickets)}%</td><td class="trend-up">▲ May 9.08%</td><td>&lt;5%</td><td><span class="badge badge-red">CRITICAL</span></td></tr>
+            <tr><td>Fiber Outage Rate</td><td style="color:var(--pink)">{pct(total_fiber,total_tickets)}%</td><td class="trend-up">▲ May 9.08%</td><td>&lt;5%</td><td><span class="badge badge-red">CRITICAL</span></td></tr>
             <tr><td>CPE Fault Rate</td><td style="color:var(--yellow)">{pct(total_modem,total_tickets)}%</td><td class="trend-dn">▼ ลดลงจาก 26.86%</td><td>&lt;20%</td><td><span class="badge badge-yellow">MONITOR</span></td></tr>
             <tr><td>Top OLT Parent Node Fault (200402-001)</td><td style="color:var(--red)">2,657 tickets</td><td class="trend-up">▲ Critical Cluster</td><td>&lt;200</td><td><span class="badge badge-red">ACTION NOW</span></td></tr>
           </tbody>
@@ -812,9 +812,33 @@ tbody tr:last-child td {{ border-bottom: none; }}
 </div>
 
 <script>
-// ── DATA ──────────────────────────────────────────────────────
+// ── DATA & COLORS ─────────────────────────────────────────────
 const MONTHS = {json.dumps(months)};
 const COLORS = ['#6366f1','#10b981','#f59e0b','#ef4444','#3b82f6','#ec4899','#14b8a6','#f97316','#a78bfa','#84cc16'];
+
+// Canonical colors for each network layer to ensure strict consistency across all charts
+const CAT_COLORS = {{
+  'OLT / Active Node': '#ef4444',             // Red
+  'L1 Splitter': '#6366f1',                   // Indigo
+  'L2 Splitter': '#22d3ee',                   // Cyan
+  'Drop Wire / ODN Last-Mile': '#10b981',     // Green
+  'Fiber Outage (Project/Broken)': '#ec4899', // Pink
+  'ONT / Modem / CPE': '#f59e0b',             // Amber/Yellow-Orange
+  'Core / Backbone Network': '#a78bfa',       // Purple
+  'No Fault / Customer Env': '#64748b'        // Slate
+}};
+
+function getCatColor(catName) {{
+  const c = String(catName).toUpperCase();
+  if (c.includes('OLT') || c.includes('NODE')) return CAT_COLORS['OLT / Active Node'];
+  if (c.includes('L1')) return CAT_COLORS['L1 Splitter'];
+  if (c.includes('L2')) return CAT_COLORS['L2 Splitter'];
+  if (c.includes('DROP')) return CAT_COLORS['Drop Wire / ODN Last-Mile'];
+  if (c.includes('FIBER')) return CAT_COLORS['Fiber Outage (Project/Broken)'];
+  if (c.includes('MODEM') || c.includes('CPE') || c.includes('ONT')) return CAT_COLORS['ONT / Modem / CPE'];
+  if (c.includes('CORE') || c.includes('BACKBONE')) return CAT_COLORS['Core / Backbone Network'];
+  return '#64748b';
+}}
 
 function makeChart(id, cfg) {{
   const ctx = document.getElementById(id);
@@ -828,11 +852,11 @@ makeChart('chartVolume', {{
   data: {{
     labels: MONTHS,
     datasets: [
-      {{ label: 'OLT/Node', data: {js_arr(olt_by_month)}, backgroundColor: 'rgba(239,68,68,.8)', stack: 'a' }},
-      {{ label: 'L2 Splitter', data: {js_arr(l2_by_month)}, backgroundColor: 'rgba(34,211,238,.8)', stack: 'a' }},
-      {{ label: 'Drop Wire', data: {js_arr(drop_by_month)}, backgroundColor: 'rgba(16,185,129,.8)', stack: 'a' }},
-      {{ label: 'Fiber Outage', data: {js_arr(fiber_by_month)}, backgroundColor: 'rgba(236,72,153,.8)', stack: 'a' }},
-      {{ label: 'Modem/CPE', data: {js_arr(modem_by_month)}, backgroundColor: 'rgba(245,158,11,.5)', stack: 'a' }},
+      {{ label: 'OLT/Node', data: {js_arr(olt_by_month)}, backgroundColor: getCatColor('OLT') + 'cc', stack: 'a' }},
+      {{ label: 'L2 Splitter', data: {js_arr(l2_by_month)}, backgroundColor: getCatColor('L2') + 'cc', stack: 'a' }},
+      {{ label: 'Drop Wire', data: {js_arr(drop_by_month)}, backgroundColor: getCatColor('Drop') + 'cc', stack: 'a' }},
+      {{ label: 'Fiber Outage', data: {js_arr(fiber_by_month)}, backgroundColor: getCatColor('Fiber') + 'cc', stack: 'a' }},
+      {{ label: 'Modem/CPE', data: {js_arr(modem_by_month)}, backgroundColor: getCatColor('CPE') + 'cc', stack: 'a' }},
     ]
   }},
   options: {{ responsive:true, maintainAspectRatio:false, plugins:{{ legend:{{ labels:{{ color:'#94a3b8', font:{{ size:11 }} }} }} }}, scales:{{ x:{{ stacked:true, ticks:{{ color:'#64748b' }}, grid:{{ color:'#1e293b' }} }}, y:{{ stacked:true, ticks:{{ color:'#64748b' }}, grid:{{ color:'#1e293b' }} }} }} }}
@@ -845,11 +869,18 @@ makeChart('chartShare', {{
   type: 'line',
   data: {{
     labels: MONTHS,
-    datasets: shareCats.map((c,i) => ({{
-      label: c.replace(' / ODN Last-Mile','').replace(' / Active Node',''),
-      data: MONTHS.map(m => sharePct[c]?.[m] || 0),
-      borderColor: COLORS[i], backgroundColor: COLORS[i]+'22', tension: 0.4, fill: false, pointRadius:5
-    }}))
+    datasets: shareCats.map((c) => {{
+      const color = getCatColor(c);
+      return {{
+        label: c.replace(' / ODN Last-Mile','').replace(' / Active Node',''),
+        data: MONTHS.map(m => sharePct[c]?.[m] || 0),
+        borderColor: color,
+        backgroundColor: color + '22',
+        tension: 0.4,
+        fill: false,
+        pointRadius: 5
+      }};
+    }})
   }},
   options: {{ responsive:true, maintainAspectRatio:false, plugins:{{ legend:{{ labels:{{ color:'#94a3b8', font:{{ size:10 }} }} }} }}, scales:{{ x:{{ ticks:{{ color:'#64748b' }}, grid:{{ color:'#1e293b' }} }}, y:{{ ticks:{{ color:'#64748b' }}, grid:{{ color:'#1e293b' }}, title:{{ display:true, text:'%', color:'#64748b' }} }} }} }}
 }});
@@ -857,14 +888,14 @@ makeChart('chartShare', {{
 // Fiber trend
 makeChart('chartFiber', {{
   type: 'line',
-  data: {{ labels: MONTHS, datasets: [{{ label:'Fiber Outage', data: {js_arr(fiber_by_month)}, borderColor:'#ec4899', backgroundColor:'rgba(236,72,153,.15)', tension:0.4, fill:true, pointRadius:6 }}] }},
+  data: {{ labels: MONTHS, datasets: [{{ label:'Fiber Outage', data: {js_arr(fiber_by_month)}, borderColor: getCatColor('Fiber'), backgroundColor: getCatColor('Fiber') + '22', tension:0.4, fill:true, pointRadius:6 }}] }},
   options: {{ responsive:true, maintainAspectRatio:false, plugins:{{ legend:{{ labels:{{ color:'#94a3b8' }} }} }}, scales:{{ x:{{ ticks:{{ color:'#64748b' }}, grid:{{ color:'#1e293b' }} }}, y:{{ ticks:{{ color:'#64748b' }}, grid:{{ color:'#1e293b' }} }} }} }}
 }});
 
 // OLT Trend
 makeChart('chartOLTTrend', {{
   type: 'line',
-  data: {{ labels: MONTHS, datasets: [{{ label:'OLT Fault', data: {js_arr(olt_by_month)}, borderColor:'#ef4444', backgroundColor:'rgba(239,68,68,.15)', tension:0.4, fill:true, pointRadius:6 }}] }},
+  data: {{ labels: MONTHS, datasets: [{{ label:'OLT Fault', data: {js_arr(olt_by_month)}, borderColor: getCatColor('OLT'), backgroundColor: getCatColor('OLT') + '22', tension:0.4, fill:true, pointRadius:6 }}] }},
   options: {{ responsive:true, maintainAspectRatio:false, plugins:{{ legend:{{ labels:{{ color:'#94a3b8' }} }} }}, scales:{{ x:{{ ticks:{{ color:'#64748b' }}, grid:{{ color:'#1e293b' }} }}, y:{{ ticks:{{ color:'#64748b' }}, grid:{{ color:'#1e293b' }} }} }} }}
 }});
 
@@ -886,7 +917,7 @@ makeChart('chartOLTIssue', {{
 // OLT Province
 makeChart('chartOLTProv', {{
   type: 'bar',
-  data: {{ labels: {json.dumps(olt_prov_labels)}, datasets: [{{ label:'OLT Tickets', data: {json.dumps(olt_prov_vals)}, backgroundColor:'rgba(239,68,68,.7)', borderRadius:4 }}] }},
+  data: {{ labels: {json.dumps(olt_prov_labels)}, datasets: [{{ label:'OLT Tickets', data: {json.dumps(olt_prov_vals)}, backgroundColor: getCatColor('OLT') + 'b3', borderRadius:4 }}] }},
   options: {{ responsive:true, maintainAspectRatio:false, indexAxis:'y', plugins:{{ legend:{{ display:false }} }}, scales:{{ x:{{ ticks:{{ color:'#64748b' }}, grid:{{ color:'#1e293b' }} }}, y:{{ ticks:{{ color:'#94a3b8', font:{{ size:10 }} }}, grid:{{ display:false }} }} }} }}
 }});
 
@@ -900,7 +931,7 @@ makeChart('chartOLTRegion', {{
 // OLT Growth
 makeChart('chartOLTGrowth', {{
   type: 'bar',
-  data: {{ labels: MONTHS, datasets: [{{ label:'OLT Tickets', data: {js_arr(olt_by_month)}, backgroundColor: MONTHS.map((_,i)=> i>=4 ? '#ef4444cc' : '#6366f1cc'), borderRadius:4 }}] }},
+  data: {{ labels: MONTHS, datasets: [{{ label:'OLT Tickets', data: {js_arr(olt_by_month)}, backgroundColor: MONTHS.map((_,i)=> i>=4 ? getCatColor('OLT') + 'cc' : '#6366f1cc'), borderRadius:4 }}] }},
   options: {{ responsive:true, maintainAspectRatio:false, plugins:{{ legend:{{ display:false }} }}, scales:{{ x:{{ ticks:{{ color:'#64748b' }}, grid:{{ display:false }} }}, y:{{ ticks:{{ color:'#64748b' }}, grid:{{ color:'#1e293b' }} }} }} }}
 }});
 
@@ -911,9 +942,9 @@ makeChart('chartODNTrend', {{
   data: {{
     labels: MONTHS,
     datasets: [
-      {{ label:'Drop Wire', data: MONTHS.map(m=>odnCat['Drop Wire / ODN Last-Mile']?.[m]||0), borderColor:'#10b981', backgroundColor:'rgba(16,185,129,.15)', tension:0.4, fill:true }},
-      {{ label:'Fiber Outage', data: MONTHS.map(m=>odnCat['Fiber Outage (Project/Broken)']?.[m]||0), borderColor:'#ec4899', backgroundColor:'rgba(236,72,153,.1)', tension:0.4, fill:true }},
-      {{ label:'L2 Splitter', data: MONTHS.map(m=>odnCat['L2 Splitter']?.[m]||0), borderColor:'#22d3ee', backgroundColor:'rgba(34,211,238,.1)', tension:0.4, fill:true }},
+      {{ label:'Drop Wire', data: MONTHS.map(m=>odnCat['Drop Wire / ODN Last-Mile']?.[m]||0), borderColor: getCatColor('Drop Wire'), backgroundColor: getCatColor('Drop Wire') + '22', tension:0.4, fill:true }},
+      {{ label:'Fiber Outage', data: MONTHS.map(m=>odnCat['Fiber Outage (Project/Broken)']?.[m]||0), borderColor: getCatColor('Fiber Outage'), backgroundColor: getCatColor('Fiber Outage') + '22', tension:0.4, fill:true }},
+      {{ label:'L2 Splitter', data: MONTHS.map(m=>odnCat['L2 Splitter']?.[m]||0), borderColor: getCatColor('L2 Splitter'), backgroundColor: getCatColor('L2 Splitter') + '22', tension:0.4, fill:true }},
     ]
   }},
   options: {{ responsive:true, maintainAspectRatio:false, plugins:{{ legend:{{ labels:{{ color:'#94a3b8' }} }} }}, scales:{{ x:{{ ticks:{{ color:'#64748b' }}, grid:{{ color:'#1e293b' }} }}, y:{{ ticks:{{ color:'#64748b' }}, grid:{{ color:'#1e293b' }} }} }} }}
@@ -922,21 +953,21 @@ makeChart('chartODNTrend', {{
 // L2 Province
 makeChart('chartL2Prov', {{
   type: 'bar',
-  data: {{ labels: {json.dumps(l2_prov_labels)}, datasets: [{{ label:'L2 Tickets', data: {json.dumps(l2_prov_vals)}, backgroundColor:'rgba(34,211,238,.7)', borderRadius:4 }}] }},
+  data: {{ labels: {json.dumps(l2_prov_labels)}, datasets: [{{ label:'L2 Tickets', data: {json.dumps(l2_prov_vals)}, backgroundColor: getCatColor('L2 Splitter') + 'b3', borderRadius:4 }}] }},
   options: {{ responsive:true, maintainAspectRatio:false, indexAxis:'y', plugins:{{ legend:{{ display:false }} }}, scales:{{ x:{{ ticks:{{ color:'#64748b' }}, grid:{{ color:'#1e293b' }} }}, y:{{ ticks:{{ color:'#94a3b8', font:{{ size:10 }} }}, grid:{{ display:false }} }} }} }}
 }});
 
 // Drop Wire Province
 makeChart('chartDropProv', {{
   type: 'bar',
-  data: {{ labels: {json.dumps(drop_prov_labels)}, datasets: [{{ label:'Drop Wire', data: {json.dumps(drop_prov_vals)}, backgroundColor:'rgba(16,185,129,.7)', borderRadius:4 }}] }},
+  data: {{ labels: {json.dumps(drop_prov_labels)}, datasets: [{{ label:'Drop Wire', data: {json.dumps(drop_prov_vals)}, backgroundColor: getCatColor('Drop Wire') + 'b3', borderRadius:4 }}] }},
   options: {{ responsive:true, maintainAspectRatio:false, indexAxis:'y', plugins:{{ legend:{{ display:false }} }}, scales:{{ x:{{ ticks:{{ color:'#64748b' }}, grid:{{ color:'#1e293b' }} }}, y:{{ ticks:{{ color:'#94a3b8', font:{{ size:10 }} }}, grid:{{ display:false }} }} }} }}
 }});
 
 // Fiber Outage Province
 makeChart('chartFiberProv', {{
   type: 'bar',
-  data: {{ labels: {json.dumps(fiber_prov_labels)}, datasets: [{{ label:'Fiber Outage', data: {json.dumps(fiber_prov_vals)}, backgroundColor:'rgba(236,72,153,.7)', borderRadius:4 }}] }},
+  data: {{ labels: {json.dumps(fiber_prov_labels)}, datasets: [{{ label:'Fiber Outage', data: {json.dumps(fiber_prov_vals)}, backgroundColor: getCatColor('Fiber Outage') + 'b3', borderRadius:4 }}] }},
   options: {{ responsive:true, maintainAspectRatio:false, indexAxis:'y', plugins:{{ legend:{{ display:false }} }}, scales:{{ x:{{ ticks:{{ color:'#64748b' }}, grid:{{ color:'#1e293b' }} }}, y:{{ ticks:{{ color:'#94a3b8', font:{{ size:10 }} }}, grid:{{ display:false }} }} }} }}
 }});
 
@@ -971,7 +1002,7 @@ const mpLabels = Object.keys(modemProv).slice(0,15);
 const mpVals = mpLabels.map(k=>modemProv[k]);
 makeChart('chartModemProv', {{
   type: 'bar',
-  data: {{ labels: mpLabels, datasets: [{{ label:'CPE Tickets', data: mpVals, backgroundColor:'rgba(245,158,11,.7)', borderRadius:4 }}] }},
+  data: {{ labels: mpLabels, datasets: [{{ label:'CPE Tickets', data: mpVals, backgroundColor: getCatColor('Modem') + 'b3', borderRadius:4 }}] }},
   options: {{ responsive:true, maintainAspectRatio:false, indexAxis:'y', plugins:{{ legend:{{ display:false }} }}, scales:{{ x:{{ ticks:{{ color:'#64748b' }}, grid:{{ color:'#1e293b' }} }}, y:{{ ticks:{{ color:'#94a3b8', font:{{ size:10 }} }}, grid:{{ display:false }} }} }} }}
 }});
 
@@ -998,7 +1029,7 @@ makeChart('chartNNID', {{
 // OLT Province for Hotspot tab
 makeChart('chartOLTProvHS', {{
   type: 'bar',
-  data: {{ labels: {json.dumps(olt_prov_labels)}, datasets: [{{ label:'OLT Fault', data: {json.dumps(olt_prov_vals)}, backgroundColor:'rgba(239,68,68,.7)', borderRadius:4 }}] }},
+  data: {{ labels: {json.dumps(olt_prov_labels)}, datasets: [{{ label:'OLT Fault', data: {json.dumps(olt_prov_vals)}, backgroundColor: getCatColor('OLT') + 'b3', borderRadius:4 }}] }},
   options: {{ responsive:true, maintainAspectRatio:false, indexAxis:'y', plugins:{{ legend:{{ display:false }} }}, scales:{{ x:{{ ticks:{{ color:'#64748b' }}, grid:{{ color:'#1e293b' }} }}, y:{{ ticks:{{ color:'#94a3b8', font:{{ size:10 }} }}, grid:{{ display:false }} }} }} }}
 }});
 

@@ -184,7 +184,7 @@ tbody tr:last-child td { border-bottom: none; }
 <div id="tab-overview" class="tab-section active">
   <div class="page-header">
     <h1>📊 Fault Ticket — Network Engineering Overview</h1>
-    <p>สรุปภาพรวม Fault Ticket ทั้งหมด 6 เดือน (ม.ค.–มิ.ย. 2569) รวม 1,612,186 เคส | อัปเดต: 19/07/2026 17:24</p>
+    <p>สรุปภาพรวม Fault Ticket ทั้งหมด 6 เดือน (ม.ค.–มิ.ย. 2569) รวม 1,612,186 เคส | อัปเดต: 19/07/2026 19:59</p>
   </div>
   <div class="main-wrap">
 
@@ -220,7 +220,7 @@ tbody tr:last-child td { border-bottom: none; }
     <div class="kpi-grid kpi-4" style="margin-bottom:24px;">
       <div class="kpi-card">
         <div class="kpi-label">Fiber Outage (Project/Broken)</div>
-        <div class="kpi-value" style="color:#f472b6">150,802</div>
+        <div class="kpi-value" style="color:var(--pink)">150,802</div>
         <div class="kpi-sub">9.4% | สายหลักขาด</div>
       </div>
       <div class="kpi-card">
@@ -635,7 +635,7 @@ tbody tr:last-child td { border-bottom: none; }
             <tr><td>OLT Fault Rate</td><td style="color:var(--red)">0.0%</td><td class="trend-up">▲ +93% (6M)</td><td>&lt;0.20%</td><td><span class="badge badge-red">CRITICAL</span></td></tr>
             <tr><td>L2 Splitter Fault Rate</td><td style="color:var(--cyan)">3.7%</td><td class="trend-up">▲ สูงขึ้น Apr–Jun</td><td>&lt;3.00%</td><td><span class="badge badge-yellow">HIGH</span></td></tr>
             <tr><td>Drop Wire Fault Rate</td><td style="color:var(--green)">12.5%</td><td>→ Stable ~12%</td><td>&lt;10%</td><td><span class="badge badge-orange">ABOVE TARGET</span></td></tr>
-            <tr><td>Fiber Outage Rate</td><td style="color:#f472b6">9.4%</td><td class="trend-up">▲ May 9.08%</td><td>&lt;5%</td><td><span class="badge badge-red">CRITICAL</span></td></tr>
+            <tr><td>Fiber Outage Rate</td><td style="color:var(--pink)">9.4%</td><td class="trend-up">▲ May 9.08%</td><td>&lt;5%</td><td><span class="badge badge-red">CRITICAL</span></td></tr>
             <tr><td>CPE Fault Rate</td><td style="color:var(--yellow)">25.1%</td><td class="trend-dn">▼ ลดลงจาก 26.86%</td><td>&lt;20%</td><td><span class="badge badge-yellow">MONITOR</span></td></tr>
             <tr><td>Top OLT Parent Node Fault (200402-001)</td><td style="color:var(--red)">2,657 tickets</td><td class="trend-up">▲ Critical Cluster</td><td>&lt;200</td><td><span class="badge badge-red">ACTION NOW</span></td></tr>
           </tbody>
@@ -647,9 +647,33 @@ tbody tr:last-child td { border-bottom: none; }
 </div>
 
 <script>
-// ── DATA ──────────────────────────────────────────────────────
+// ── DATA & COLORS ─────────────────────────────────────────────
 const MONTHS = ["Jan-26", "Feb-26", "Mar-26", "Apr-26", "May-26", "Jun-26"];
 const COLORS = ['#6366f1','#10b981','#f59e0b','#ef4444','#3b82f6','#ec4899','#14b8a6','#f97316','#a78bfa','#84cc16'];
+
+// Canonical colors for each network layer to ensure strict consistency across all charts
+const CAT_COLORS = {
+  'OLT / Active Node': '#ef4444',             // Red
+  'L1 Splitter': '#6366f1',                   // Indigo
+  'L2 Splitter': '#22d3ee',                   // Cyan
+  'Drop Wire / ODN Last-Mile': '#10b981',     // Green
+  'Fiber Outage (Project/Broken)': '#ec4899', // Pink
+  'ONT / Modem / CPE': '#f59e0b',             // Amber/Yellow-Orange
+  'Core / Backbone Network': '#a78bfa',       // Purple
+  'No Fault / Customer Env': '#64748b'        // Slate
+};
+
+function getCatColor(catName) {
+  const c = String(catName).toUpperCase();
+  if (c.includes('OLT') || c.includes('NODE')) return CAT_COLORS['OLT / Active Node'];
+  if (c.includes('L1')) return CAT_COLORS['L1 Splitter'];
+  if (c.includes('L2')) return CAT_COLORS['L2 Splitter'];
+  if (c.includes('DROP')) return CAT_COLORS['Drop Wire / ODN Last-Mile'];
+  if (c.includes('FIBER')) return CAT_COLORS['Fiber Outage (Project/Broken)'];
+  if (c.includes('MODEM') || c.includes('CPE') || c.includes('ONT')) return CAT_COLORS['ONT / Modem / CPE'];
+  if (c.includes('CORE') || c.includes('BACKBONE')) return CAT_COLORS['Core / Backbone Network'];
+  return '#64748b';
+}
 
 function makeChart(id, cfg) {
   const ctx = document.getElementById(id);
@@ -663,11 +687,11 @@ makeChart('chartVolume', {
   data: {
     labels: MONTHS,
     datasets: [
-      { label: 'OLT/Node', data: [28, 29, 70, 37, 37, 33], backgroundColor: 'rgba(239,68,68,.8)', stack: 'a' },
-      { label: 'L2 Splitter', data: [9013, 8366, 9514, 9804, 12248, 11316], backgroundColor: 'rgba(34,211,238,.8)', stack: 'a' },
-      { label: 'Drop Wire', data: [30673, 29336, 34665, 31214, 38219, 36735], backgroundColor: 'rgba(16,185,129,.8)', stack: 'a' },
-      { label: 'Fiber Outage', data: [18634, 17887, 41093, 18357, 28122, 26709], backgroundColor: 'rgba(236,72,153,.8)', stack: 'a' },
-      { label: 'Modem/CPE', data: [67076, 58332, 77472, 61471, 70442, 70582], backgroundColor: 'rgba(245,158,11,.5)', stack: 'a' },
+      { label: 'OLT/Node', data: [28, 29, 70, 37, 37, 33], backgroundColor: getCatColor('OLT') + 'cc', stack: 'a' },
+      { label: 'L2 Splitter', data: [9013, 8366, 9514, 9804, 12248, 11316], backgroundColor: getCatColor('L2') + 'cc', stack: 'a' },
+      { label: 'Drop Wire', data: [30673, 29336, 34665, 31214, 38219, 36735], backgroundColor: getCatColor('Drop') + 'cc', stack: 'a' },
+      { label: 'Fiber Outage', data: [18634, 17887, 41093, 18357, 28122, 26709], backgroundColor: getCatColor('Fiber') + 'cc', stack: 'a' },
+      { label: 'Modem/CPE', data: [67076, 58332, 77472, 61471, 70442, 70582], backgroundColor: getCatColor('CPE') + 'cc', stack: 'a' },
     ]
   },
   options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ labels:{ color:'#94a3b8', font:{ size:11 } } } }, scales:{ x:{ stacked:true, ticks:{ color:'#64748b' }, grid:{ color:'#1e293b' } }, y:{ stacked:true, ticks:{ color:'#64748b' }, grid:{ color:'#1e293b' } } } }
@@ -680,11 +704,18 @@ makeChart('chartShare', {
   type: 'line',
   data: {
     labels: MONTHS,
-    datasets: shareCats.map((c,i) => ({
-      label: c.replace(' / ODN Last-Mile','').replace(' / Active Node',''),
-      data: MONTHS.map(m => sharePct[c]?.[m] || 0),
-      borderColor: COLORS[i], backgroundColor: COLORS[i]+'22', tension: 0.4, fill: false, pointRadius:5
-    }))
+    datasets: shareCats.map((c) => {
+      const color = getCatColor(c);
+      return {
+        label: c.replace(' / ODN Last-Mile','').replace(' / Active Node',''),
+        data: MONTHS.map(m => sharePct[c]?.[m] || 0),
+        borderColor: color,
+        backgroundColor: color + '22',
+        tension: 0.4,
+        fill: false,
+        pointRadius: 5
+      };
+    })
   },
   options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ labels:{ color:'#94a3b8', font:{ size:10 } } } }, scales:{ x:{ ticks:{ color:'#64748b' }, grid:{ color:'#1e293b' } }, y:{ ticks:{ color:'#64748b' }, grid:{ color:'#1e293b' }, title:{ display:true, text:'%', color:'#64748b' } } } }
 });
@@ -692,14 +723,14 @@ makeChart('chartShare', {
 // Fiber trend
 makeChart('chartFiber', {
   type: 'line',
-  data: { labels: MONTHS, datasets: [{ label:'Fiber Outage', data: [18634, 17887, 41093, 18357, 28122, 26709], borderColor:'#ec4899', backgroundColor:'rgba(236,72,153,.15)', tension:0.4, fill:true, pointRadius:6 }] },
+  data: { labels: MONTHS, datasets: [{ label:'Fiber Outage', data: [18634, 17887, 41093, 18357, 28122, 26709], borderColor: getCatColor('Fiber'), backgroundColor: getCatColor('Fiber') + '22', tension:0.4, fill:true, pointRadius:6 }] },
   options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ labels:{ color:'#94a3b8' } } }, scales:{ x:{ ticks:{ color:'#64748b' }, grid:{ color:'#1e293b' } }, y:{ ticks:{ color:'#64748b' }, grid:{ color:'#1e293b' } } } }
 });
 
 // OLT Trend
 makeChart('chartOLTTrend', {
   type: 'line',
-  data: { labels: MONTHS, datasets: [{ label:'OLT Fault', data: [28, 29, 70, 37, 37, 33], borderColor:'#ef4444', backgroundColor:'rgba(239,68,68,.15)', tension:0.4, fill:true, pointRadius:6 }] },
+  data: { labels: MONTHS, datasets: [{ label:'OLT Fault', data: [28, 29, 70, 37, 37, 33], borderColor: getCatColor('OLT'), backgroundColor: getCatColor('OLT') + '22', tension:0.4, fill:true, pointRadius:6 }] },
   options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ labels:{ color:'#94a3b8' } } }, scales:{ x:{ ticks:{ color:'#64748b' }, grid:{ color:'#1e293b' } }, y:{ ticks:{ color:'#64748b' }, grid:{ color:'#1e293b' } } } }
 });
 
@@ -721,7 +752,7 @@ makeChart('chartOLTIssue', {
 // OLT Province
 makeChart('chartOLTProv', {
   type: 'bar',
-  data: { labels: ["\u0e01\u0e23\u0e38\u0e07\u0e40\u0e17\u0e1e\u0e21\u0e2b\u0e32\u0e19\u0e04\u0e23", "\u0e1b\u0e17\u0e38\u0e21\u0e18\u0e32\u0e19\u0e35", "\u0e2a\u0e21\u0e38\u0e17\u0e23\u0e1b\u0e23\u0e32\u0e01\u0e32\u0e23", "\u0e09\u0e30\u0e40\u0e0a\u0e34\u0e07\u0e40\u0e17\u0e23\u0e32", "\u0e40\u0e0a\u0e35\u0e22\u0e07\u0e43\u0e2b\u0e21\u0e48", "\u0e19\u0e19\u0e17\u0e1a\u0e38\u0e23\u0e35", "\u0e28\u0e23\u0e35\u0e2a\u0e30\u0e40\u0e01\u0e29", "\u0e01\u0e23\u0e30\u0e1a\u0e35\u0e48", "\u0e0a\u0e25\u0e1a\u0e38\u0e23\u0e35", "\u0e20\u0e39\u0e40\u0e01\u0e47\u0e15", "\u0e19\u0e04\u0e23\u0e23\u0e32\u0e0a\u0e2a\u0e35\u0e21\u0e32", "\u0e0a\u0e31\u0e22\u0e20\u0e39\u0e21\u0e34", "\u0e19\u0e04\u0e23\u0e1b\u0e10\u0e21", "\u0e2a\u0e07\u0e02\u0e25\u0e32", "\u0e1e\u0e23\u0e30\u0e19\u0e04\u0e23\u0e28\u0e23\u0e35\u0e2d\u0e22\u0e38\u0e18\u0e22\u0e32"], datasets: [{ label:'OLT Tickets', data: [120, 25, 13, 12, 9, 8, 7, 7, 7, 6, 4, 4, 2, 2, 1], backgroundColor:'rgba(239,68,68,.7)', borderRadius:4 }] },
+  data: { labels: ["\u0e01\u0e23\u0e38\u0e07\u0e40\u0e17\u0e1e\u0e21\u0e2b\u0e32\u0e19\u0e04\u0e23", "\u0e1b\u0e17\u0e38\u0e21\u0e18\u0e32\u0e19\u0e35", "\u0e2a\u0e21\u0e38\u0e17\u0e23\u0e1b\u0e23\u0e32\u0e01\u0e32\u0e23", "\u0e09\u0e30\u0e40\u0e0a\u0e34\u0e07\u0e40\u0e17\u0e23\u0e32", "\u0e40\u0e0a\u0e35\u0e22\u0e07\u0e43\u0e2b\u0e21\u0e48", "\u0e19\u0e19\u0e17\u0e1a\u0e38\u0e23\u0e35", "\u0e28\u0e23\u0e35\u0e2a\u0e30\u0e40\u0e01\u0e29", "\u0e01\u0e23\u0e30\u0e1a\u0e35\u0e48", "\u0e0a\u0e25\u0e1a\u0e38\u0e23\u0e35", "\u0e20\u0e39\u0e40\u0e01\u0e47\u0e15", "\u0e19\u0e04\u0e23\u0e23\u0e32\u0e0a\u0e2a\u0e35\u0e21\u0e32", "\u0e0a\u0e31\u0e22\u0e20\u0e39\u0e21\u0e34", "\u0e19\u0e04\u0e23\u0e1b\u0e10\u0e21", "\u0e2a\u0e07\u0e02\u0e25\u0e32", "\u0e1e\u0e23\u0e30\u0e19\u0e04\u0e23\u0e28\u0e23\u0e35\u0e2d\u0e22\u0e38\u0e18\u0e22\u0e32"], datasets: [{ label:'OLT Tickets', data: [120, 25, 13, 12, 9, 8, 7, 7, 7, 6, 4, 4, 2, 2, 1], backgroundColor: getCatColor('OLT') + 'b3', borderRadius:4 }] },
   options: { responsive:true, maintainAspectRatio:false, indexAxis:'y', plugins:{ legend:{ display:false } }, scales:{ x:{ ticks:{ color:'#64748b' }, grid:{ color:'#1e293b' } }, y:{ ticks:{ color:'#94a3b8', font:{ size:10 } }, grid:{ display:false } } } }
 });
 
@@ -735,7 +766,7 @@ makeChart('chartOLTRegion', {
 // OLT Growth
 makeChart('chartOLTGrowth', {
   type: 'bar',
-  data: { labels: MONTHS, datasets: [{ label:'OLT Tickets', data: [28, 29, 70, 37, 37, 33], backgroundColor: MONTHS.map((_,i)=> i>=4 ? '#ef4444cc' : '#6366f1cc'), borderRadius:4 }] },
+  data: { labels: MONTHS, datasets: [{ label:'OLT Tickets', data: [28, 29, 70, 37, 37, 33], backgroundColor: MONTHS.map((_,i)=> i>=4 ? getCatColor('OLT') + 'cc' : '#6366f1cc'), borderRadius:4 }] },
   options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ display:false } }, scales:{ x:{ ticks:{ color:'#64748b' }, grid:{ display:false } }, y:{ ticks:{ color:'#64748b' }, grid:{ color:'#1e293b' } } } }
 });
 
@@ -746,9 +777,9 @@ makeChart('chartODNTrend', {
   data: {
     labels: MONTHS,
     datasets: [
-      { label:'Drop Wire', data: MONTHS.map(m=>odnCat['Drop Wire / ODN Last-Mile']?.[m]||0), borderColor:'#10b981', backgroundColor:'rgba(16,185,129,.15)', tension:0.4, fill:true },
-      { label:'Fiber Outage', data: MONTHS.map(m=>odnCat['Fiber Outage (Project/Broken)']?.[m]||0), borderColor:'#ec4899', backgroundColor:'rgba(236,72,153,.1)', tension:0.4, fill:true },
-      { label:'L2 Splitter', data: MONTHS.map(m=>odnCat['L2 Splitter']?.[m]||0), borderColor:'#22d3ee', backgroundColor:'rgba(34,211,238,.1)', tension:0.4, fill:true },
+      { label:'Drop Wire', data: MONTHS.map(m=>odnCat['Drop Wire / ODN Last-Mile']?.[m]||0), borderColor: getCatColor('Drop Wire'), backgroundColor: getCatColor('Drop Wire') + '22', tension:0.4, fill:true },
+      { label:'Fiber Outage', data: MONTHS.map(m=>odnCat['Fiber Outage (Project/Broken)']?.[m]||0), borderColor: getCatColor('Fiber Outage'), backgroundColor: getCatColor('Fiber Outage') + '22', tension:0.4, fill:true },
+      { label:'L2 Splitter', data: MONTHS.map(m=>odnCat['L2 Splitter']?.[m]||0), borderColor: getCatColor('L2 Splitter'), backgroundColor: getCatColor('L2 Splitter') + '22', tension:0.4, fill:true },
     ]
   },
   options: { responsive:true, maintainAspectRatio:false, plugins:{ legend:{ labels:{ color:'#94a3b8' } } }, scales:{ x:{ ticks:{ color:'#64748b' }, grid:{ color:'#1e293b' } }, y:{ ticks:{ color:'#64748b' }, grid:{ color:'#1e293b' } } } }
@@ -757,21 +788,21 @@ makeChart('chartODNTrend', {
 // L2 Province
 makeChart('chartL2Prov', {
   type: 'bar',
-  data: { labels: ["\u0e01\u0e23\u0e38\u0e07\u0e40\u0e17\u0e1e\u0e21\u0e2b\u0e32\u0e19\u0e04\u0e23", "\u0e0a\u0e25\u0e1a\u0e38\u0e23\u0e35", "\u0e2a\u0e21\u0e38\u0e17\u0e23\u0e1b\u0e23\u0e32\u0e01\u0e32\u0e23", "\u0e19\u0e04\u0e23\u0e23\u0e32\u0e0a\u0e2a\u0e35\u0e21\u0e32", "\u0e19\u0e19\u0e17\u0e1a\u0e38\u0e23\u0e35", "\u0e02\u0e2d\u0e19\u0e41\u0e01\u0e48\u0e19", "\u0e1b\u0e17\u0e38\u0e21\u0e18\u0e32\u0e19\u0e35", "\u0e2a\u0e07\u0e02\u0e25\u0e32", "\u0e19\u0e04\u0e23\u0e1b\u0e10\u0e21", "\u0e40\u0e0a\u0e35\u0e22\u0e07\u0e43\u0e2b\u0e21\u0e48", "\u0e20\u0e39\u0e40\u0e01\u0e47\u0e15", "\u0e2d\u0e38\u0e1a\u0e25\u0e23\u0e32\u0e0a\u0e18\u0e32\u0e19\u0e35", "\u0e0a\u0e31\u0e22\u0e20\u0e39\u0e21\u0e34", "\u0e1a\u0e38\u0e23\u0e35\u0e23\u0e31\u0e21\u0e22\u0e4c", "\u0e23\u0e49\u0e2d\u0e22\u0e40\u0e2d\u0e47\u0e14"], datasets: [{ label:'L2 Tickets', data: [14707, 5460, 2744, 2548, 2104, 2084, 2045, 1678, 1444, 1406, 1272, 1110, 1096, 1084, 875], backgroundColor:'rgba(34,211,238,.7)', borderRadius:4 }] },
+  data: { labels: ["\u0e01\u0e23\u0e38\u0e07\u0e40\u0e17\u0e1e\u0e21\u0e2b\u0e32\u0e19\u0e04\u0e23", "\u0e0a\u0e25\u0e1a\u0e38\u0e23\u0e35", "\u0e2a\u0e21\u0e38\u0e17\u0e23\u0e1b\u0e23\u0e32\u0e01\u0e32\u0e23", "\u0e19\u0e04\u0e23\u0e23\u0e32\u0e0a\u0e2a\u0e35\u0e21\u0e32", "\u0e19\u0e19\u0e17\u0e1a\u0e38\u0e23\u0e35", "\u0e02\u0e2d\u0e19\u0e41\u0e01\u0e48\u0e19", "\u0e1b\u0e17\u0e38\u0e21\u0e18\u0e32\u0e19\u0e35", "\u0e2a\u0e07\u0e02\u0e25\u0e32", "\u0e19\u0e04\u0e23\u0e1b\u0e10\u0e21", "\u0e40\u0e0a\u0e35\u0e22\u0e07\u0e43\u0e2b\u0e21\u0e48", "\u0e20\u0e39\u0e40\u0e01\u0e47\u0e15", "\u0e2d\u0e38\u0e1a\u0e25\u0e23\u0e32\u0e0a\u0e18\u0e32\u0e19\u0e35", "\u0e0a\u0e31\u0e22\u0e20\u0e39\u0e21\u0e34", "\u0e1a\u0e38\u0e23\u0e35\u0e23\u0e31\u0e21\u0e22\u0e4c", "\u0e23\u0e49\u0e2d\u0e22\u0e40\u0e2d\u0e47\u0e14"], datasets: [{ label:'L2 Tickets', data: [14707, 5460, 2744, 2548, 2104, 2084, 2045, 1678, 1444, 1406, 1272, 1110, 1096, 1084, 875], backgroundColor: getCatColor('L2 Splitter') + 'b3', borderRadius:4 }] },
   options: { responsive:true, maintainAspectRatio:false, indexAxis:'y', plugins:{ legend:{ display:false } }, scales:{ x:{ ticks:{ color:'#64748b' }, grid:{ color:'#1e293b' } }, y:{ ticks:{ color:'#94a3b8', font:{ size:10 } }, grid:{ display:false } } } }
 });
 
 // Drop Wire Province
 makeChart('chartDropProv', {
   type: 'bar',
-  data: { labels: ["\u0e01\u0e23\u0e38\u0e07\u0e40\u0e17\u0e1e\u0e21\u0e2b\u0e32\u0e19\u0e04\u0e23", "\u0e0a\u0e25\u0e1a\u0e38\u0e23\u0e35", "\u0e2a\u0e21\u0e38\u0e17\u0e23\u0e1b\u0e23\u0e32\u0e01\u0e32\u0e23", "\u0e1b\u0e17\u0e38\u0e21\u0e18\u0e32\u0e19\u0e35", "\u0e19\u0e04\u0e23\u0e23\u0e32\u0e0a\u0e2a\u0e35\u0e21\u0e32", "\u0e2a\u0e07\u0e02\u0e25\u0e32", "\u0e19\u0e19\u0e17\u0e1a\u0e38\u0e23\u0e35", "\u0e09\u0e30\u0e40\u0e0a\u0e34\u0e07\u0e40\u0e17\u0e23\u0e32", "\u0e40\u0e0a\u0e35\u0e22\u0e07\u0e43\u0e2b\u0e21\u0e48", "\u0e2d\u0e38\u0e1a\u0e25\u0e23\u0e32\u0e0a\u0e18\u0e32\u0e19\u0e35", "\u0e19\u0e04\u0e23\u0e28\u0e23\u0e35\u0e18\u0e23\u0e23\u0e21\u0e23\u0e32\u0e0a", "\u0e23\u0e30\u0e22\u0e2d\u0e07", "\u0e2a\u0e38\u0e23\u0e32\u0e29\u0e0e\u0e23\u0e4c\u0e18\u0e32\u0e19\u0e35", "\u0e02\u0e2d\u0e19\u0e41\u0e01\u0e48\u0e19", "\u0e23\u0e32\u0e0a\u0e1a\u0e38\u0e23\u0e35"], datasets: [{ label:'Drop Wire', data: [35656, 11152, 9892, 9060, 7029, 6399, 6099, 6040, 5480, 5318, 4150, 3903, 3898, 3651, 3581], backgroundColor:'rgba(16,185,129,.7)', borderRadius:4 }] },
+  data: { labels: ["\u0e01\u0e23\u0e38\u0e07\u0e40\u0e17\u0e1e\u0e21\u0e2b\u0e32\u0e19\u0e04\u0e23", "\u0e0a\u0e25\u0e1a\u0e38\u0e23\u0e35", "\u0e2a\u0e21\u0e38\u0e17\u0e23\u0e1b\u0e23\u0e32\u0e01\u0e32\u0e23", "\u0e1b\u0e17\u0e38\u0e21\u0e18\u0e32\u0e19\u0e35", "\u0e19\u0e04\u0e23\u0e23\u0e32\u0e0a\u0e2a\u0e35\u0e21\u0e32", "\u0e2a\u0e07\u0e02\u0e25\u0e32", "\u0e19\u0e19\u0e17\u0e1a\u0e38\u0e23\u0e35", "\u0e09\u0e30\u0e40\u0e0a\u0e34\u0e07\u0e40\u0e17\u0e23\u0e32", "\u0e40\u0e0a\u0e35\u0e22\u0e07\u0e43\u0e2b\u0e21\u0e48", "\u0e2d\u0e38\u0e1a\u0e25\u0e23\u0e32\u0e0a\u0e18\u0e32\u0e19\u0e35", "\u0e19\u0e04\u0e23\u0e28\u0e23\u0e35\u0e18\u0e23\u0e23\u0e21\u0e23\u0e32\u0e0a", "\u0e23\u0e30\u0e22\u0e2d\u0e07", "\u0e2a\u0e38\u0e23\u0e32\u0e29\u0e0e\u0e23\u0e4c\u0e18\u0e32\u0e19\u0e35", "\u0e02\u0e2d\u0e19\u0e41\u0e01\u0e48\u0e19", "\u0e23\u0e32\u0e0a\u0e1a\u0e38\u0e23\u0e35"], datasets: [{ label:'Drop Wire', data: [35656, 11152, 9892, 9060, 7029, 6399, 6099, 6040, 5480, 5318, 4150, 3903, 3898, 3651, 3581], backgroundColor: getCatColor('Drop Wire') + 'b3', borderRadius:4 }] },
   options: { responsive:true, maintainAspectRatio:false, indexAxis:'y', plugins:{ legend:{ display:false } }, scales:{ x:{ ticks:{ color:'#64748b' }, grid:{ color:'#1e293b' } }, y:{ ticks:{ color:'#94a3b8', font:{ size:10 } }, grid:{ display:false } } } }
 });
 
 // Fiber Outage Province
 makeChart('chartFiberProv', {
   type: 'bar',
-  data: { labels: ["\u0e01\u0e23\u0e38\u0e07\u0e40\u0e17\u0e1e\u0e21\u0e2b\u0e32\u0e19\u0e04\u0e23", "\u0e19\u0e19\u0e17\u0e1a\u0e38\u0e23\u0e35", "\u0e1b\u0e17\u0e38\u0e21\u0e18\u0e32\u0e19\u0e35", "\u0e0a\u0e25\u0e1a\u0e38\u0e23\u0e35", "\u0e19\u0e04\u0e23\u0e23\u0e32\u0e0a\u0e2a\u0e35\u0e21\u0e32", "\u0e2a\u0e38\u0e23\u0e32\u0e29\u0e0e\u0e23\u0e4c\u0e18\u0e32\u0e19\u0e35", "\u0e2a\u0e07\u0e02\u0e25\u0e32", "\u0e20\u0e39\u0e40\u0e01\u0e47\u0e15", "\u0e2a\u0e21\u0e38\u0e17\u0e23\u0e1b\u0e23\u0e32\u0e01\u0e32\u0e23", "\u0e19\u0e04\u0e23\u0e28\u0e23\u0e35\u0e18\u0e23\u0e23\u0e21\u0e23\u0e32\u0e0a", "\u0e23\u0e30\u0e22\u0e2d\u0e07", "\u0e02\u0e2d\u0e19\u0e41\u0e01\u0e48\u0e19", "\u0e40\u0e0a\u0e35\u0e22\u0e07\u0e43\u0e2b\u0e21\u0e48", "\u0e2d\u0e38\u0e1a\u0e25\u0e23\u0e32\u0e0a\u0e18\u0e32\u0e19\u0e35", "\u0e1e\u0e34\u0e29\u0e13\u0e38\u0e42\u0e25\u0e01"], datasets: [{ label:'Fiber Outage', data: [35180, 11853, 10152, 4428, 4423, 4412, 4286, 3664, 3611, 2654, 2443, 2418, 2125, 2111, 2080], backgroundColor:'rgba(236,72,153,.7)', borderRadius:4 }] },
+  data: { labels: ["\u0e01\u0e23\u0e38\u0e07\u0e40\u0e17\u0e1e\u0e21\u0e2b\u0e32\u0e19\u0e04\u0e23", "\u0e19\u0e19\u0e17\u0e1a\u0e38\u0e23\u0e35", "\u0e1b\u0e17\u0e38\u0e21\u0e18\u0e32\u0e19\u0e35", "\u0e0a\u0e25\u0e1a\u0e38\u0e23\u0e35", "\u0e19\u0e04\u0e23\u0e23\u0e32\u0e0a\u0e2a\u0e35\u0e21\u0e32", "\u0e2a\u0e38\u0e23\u0e32\u0e29\u0e0e\u0e23\u0e4c\u0e18\u0e32\u0e19\u0e35", "\u0e2a\u0e07\u0e02\u0e25\u0e32", "\u0e20\u0e39\u0e40\u0e01\u0e47\u0e15", "\u0e2a\u0e21\u0e38\u0e17\u0e23\u0e1b\u0e23\u0e32\u0e01\u0e32\u0e23", "\u0e19\u0e04\u0e23\u0e28\u0e23\u0e35\u0e18\u0e23\u0e23\u0e21\u0e23\u0e32\u0e0a", "\u0e23\u0e30\u0e22\u0e2d\u0e07", "\u0e02\u0e2d\u0e19\u0e41\u0e01\u0e48\u0e19", "\u0e40\u0e0a\u0e35\u0e22\u0e07\u0e43\u0e2b\u0e21\u0e48", "\u0e2d\u0e38\u0e1a\u0e25\u0e23\u0e32\u0e0a\u0e18\u0e32\u0e19\u0e35", "\u0e1e\u0e34\u0e29\u0e13\u0e38\u0e42\u0e25\u0e01"], datasets: [{ label:'Fiber Outage', data: [35180, 11853, 10152, 4428, 4423, 4412, 4286, 3664, 3611, 2654, 2443, 2418, 2125, 2111, 2080], backgroundColor: getCatColor('Fiber Outage') + 'b3', borderRadius:4 }] },
   options: { responsive:true, maintainAspectRatio:false, indexAxis:'y', plugins:{ legend:{ display:false } }, scales:{ x:{ ticks:{ color:'#64748b' }, grid:{ color:'#1e293b' } }, y:{ ticks:{ color:'#94a3b8', font:{ size:10 } }, grid:{ display:false } } } }
 });
 
@@ -806,7 +837,7 @@ const mpLabels = Object.keys(modemProv).slice(0,15);
 const mpVals = mpLabels.map(k=>modemProv[k]);
 makeChart('chartModemProv', {
   type: 'bar',
-  data: { labels: mpLabels, datasets: [{ label:'CPE Tickets', data: mpVals, backgroundColor:'rgba(245,158,11,.7)', borderRadius:4 }] },
+  data: { labels: mpLabels, datasets: [{ label:'CPE Tickets', data: mpVals, backgroundColor: getCatColor('Modem') + 'b3', borderRadius:4 }] },
   options: { responsive:true, maintainAspectRatio:false, indexAxis:'y', plugins:{ legend:{ display:false } }, scales:{ x:{ ticks:{ color:'#64748b' }, grid:{ color:'#1e293b' } }, y:{ ticks:{ color:'#94a3b8', font:{ size:10 } }, grid:{ display:false } } } }
 });
 
@@ -833,7 +864,7 @@ makeChart('chartNNID', {
 // OLT Province for Hotspot tab
 makeChart('chartOLTProvHS', {
   type: 'bar',
-  data: { labels: ["\u0e01\u0e23\u0e38\u0e07\u0e40\u0e17\u0e1e\u0e21\u0e2b\u0e32\u0e19\u0e04\u0e23", "\u0e1b\u0e17\u0e38\u0e21\u0e18\u0e32\u0e19\u0e35", "\u0e2a\u0e21\u0e38\u0e17\u0e23\u0e1b\u0e23\u0e32\u0e01\u0e32\u0e23", "\u0e09\u0e30\u0e40\u0e0a\u0e34\u0e07\u0e40\u0e17\u0e23\u0e32", "\u0e40\u0e0a\u0e35\u0e22\u0e07\u0e43\u0e2b\u0e21\u0e48", "\u0e19\u0e19\u0e17\u0e1a\u0e38\u0e23\u0e35", "\u0e28\u0e23\u0e35\u0e2a\u0e30\u0e40\u0e01\u0e29", "\u0e01\u0e23\u0e30\u0e1a\u0e35\u0e48", "\u0e0a\u0e25\u0e1a\u0e38\u0e23\u0e35", "\u0e20\u0e39\u0e40\u0e01\u0e47\u0e15", "\u0e19\u0e04\u0e23\u0e23\u0e32\u0e0a\u0e2a\u0e35\u0e21\u0e32", "\u0e0a\u0e31\u0e22\u0e20\u0e39\u0e21\u0e34", "\u0e19\u0e04\u0e23\u0e1b\u0e10\u0e21", "\u0e2a\u0e07\u0e02\u0e25\u0e32", "\u0e1e\u0e23\u0e30\u0e19\u0e04\u0e23\u0e28\u0e23\u0e35\u0e2d\u0e22\u0e38\u0e18\u0e22\u0e32"], datasets: [{ label:'OLT Fault', data: [120, 25, 13, 12, 9, 8, 7, 7, 7, 6, 4, 4, 2, 2, 1], backgroundColor:'rgba(239,68,68,.7)', borderRadius:4 }] },
+  data: { labels: ["\u0e01\u0e23\u0e38\u0e07\u0e40\u0e17\u0e1e\u0e21\u0e2b\u0e32\u0e19\u0e04\u0e23", "\u0e1b\u0e17\u0e38\u0e21\u0e18\u0e32\u0e19\u0e35", "\u0e2a\u0e21\u0e38\u0e17\u0e23\u0e1b\u0e23\u0e32\u0e01\u0e32\u0e23", "\u0e09\u0e30\u0e40\u0e0a\u0e34\u0e07\u0e40\u0e17\u0e23\u0e32", "\u0e40\u0e0a\u0e35\u0e22\u0e07\u0e43\u0e2b\u0e21\u0e48", "\u0e19\u0e19\u0e17\u0e1a\u0e38\u0e23\u0e35", "\u0e28\u0e23\u0e35\u0e2a\u0e30\u0e40\u0e01\u0e29", "\u0e01\u0e23\u0e30\u0e1a\u0e35\u0e48", "\u0e0a\u0e25\u0e1a\u0e38\u0e23\u0e35", "\u0e20\u0e39\u0e40\u0e01\u0e47\u0e15", "\u0e19\u0e04\u0e23\u0e23\u0e32\u0e0a\u0e2a\u0e35\u0e21\u0e32", "\u0e0a\u0e31\u0e22\u0e20\u0e39\u0e21\u0e34", "\u0e19\u0e04\u0e23\u0e1b\u0e10\u0e21", "\u0e2a\u0e07\u0e02\u0e25\u0e32", "\u0e1e\u0e23\u0e30\u0e19\u0e04\u0e23\u0e28\u0e23\u0e35\u0e2d\u0e22\u0e38\u0e18\u0e22\u0e32"], datasets: [{ label:'OLT Fault', data: [120, 25, 13, 12, 9, 8, 7, 7, 7, 6, 4, 4, 2, 2, 1], backgroundColor: getCatColor('OLT') + 'b3', borderRadius:4 }] },
   options: { responsive:true, maintainAspectRatio:false, indexAxis:'y', plugins:{ legend:{ display:false } }, scales:{ x:{ ticks:{ color:'#64748b' }, grid:{ color:'#1e293b' } }, y:{ ticks:{ color:'#94a3b8', font:{ size:10 } }, grid:{ display:false } } } }
 });
 

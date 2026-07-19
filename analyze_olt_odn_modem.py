@@ -260,6 +260,22 @@ def main():
     print("\n=== CATEGORY % SHARE BY MONTH ===")
     print(cat_pct.to_string())
 
+    # Region analysis (Nationwide)
+    region_monthly = all_df.groupby(['Region_6', 'MONTH']).size().unstack(fill_value=0).reindex(months_list, axis=1).fillna(0).astype(int).to_dict(orient='index')
+    region_cat = all_df.groupby(['Region_6', 'Category']).size().unstack(fill_value=0).to_dict(orient='index')
+    
+    region_provs = {}
+    region_dists = {}
+    for r in all_df['Region_6'].unique():
+        if not isinstance(r, str):
+            continue
+        rdf = all_df[all_df['Region_6'] == r]
+        if 'SCAB_PROVINCE_T' in rdf.columns:
+            region_provs[r] = rdf.groupby('SCAB_PROVINCE_T').size().sort_values(ascending=False).head(10).to_dict()
+        if 'SCAB_PROVINCE_T' in rdf.columns and 'SCAB_DISTRICT_T' in rdf.columns:
+            dist_counts = rdf.groupby(['SCAB_PROVINCE_T', 'SCAB_DISTRICT_T']).size().sort_values(ascending=False).head(15)
+            region_dists[r] = {f"{p}/{d}": int(v) for (p, d), v in dist_counts.items()}
+
     # Build JSON for dashboard
     dashboard_data = {
         'generated_at': datetime.now().isoformat(),
@@ -279,6 +295,10 @@ def main():
         'modem_model_by_month': model_by_month.to_dict(),
         'modem_province': modem_prov,
         'nn_id_hotspots': nn_top,
+        'region_monthly': region_monthly,
+        'region_category': region_cat,
+        'region_province': region_provs,
+        'region_district': region_dists,
     }
     out = '/Users/bbae/GPTCodex/fault-ticket/network_eng_analysis.json'
     with open(out, 'w', encoding='utf-8') as f:
