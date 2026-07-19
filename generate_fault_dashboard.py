@@ -117,9 +117,18 @@ drop_prov_labels, drop_prov_vals = top15(drop_prov)
 fiber_prov_labels, fiber_prov_vals = top15(fiber_prov)
 olt_prov_labels, olt_prov_vals = top15(olt_prov)
 
-# NN_ID hotspots top20
-nn_items = sorted(nn_hot.items(), key=lambda x: -x[1])[:20]
-nn_labels = [x[0] for x in nn_items]
+# NN_ID hotspots top20 (resolved with area names)
+nn_items = []
+for code, v in sorted(nn_hot.items(), key=lambda x: -x[1])[:20]:
+    geo_code = code.split('-')[0].strip()
+    area_name = resolve_scab(geo_code)
+    nn_items.append((code, v, area_name))
+
+nn_labels = []
+for code, v, area_name in nn_items:
+    thai_part = area_name.split(' (')[0].strip()
+    nn_labels.append(f"{thai_part} ({code})")
+
 nn_values = [x[1] for x in nn_items]
 
 # Region OLT
@@ -160,7 +169,7 @@ scab_top = list(seen_scab.items())[:15]
 scab_rows_html = ''
 for k, v in scab_top:
     area_name = resolve_scab(k)
-    scab_rows_html += f'<tr><td><b>{area_name}</b></td><td style="color:var(--orange);font-weight:700">{fmt(v)}</td><td>{badge_risk(v)}</td></tr>\n'
+    scab_rows_html += f'<tr><td><b>{k}</b> <span style="color:var(--muted);font-size:0.8rem">({area_name})</span></td><td style="color:var(--orange);font-weight:700">{fmt(v)}</td><td>{badge_risk(v)}</td></tr>\n'
 
 # Pre-build modem table header months
 modem_month_headers = ''.join(f'<th>{m}</th>' for m in months)
@@ -552,15 +561,15 @@ tbody tr:last-child td {{ border-bottom: none; }}
       <strong>🟠 Engineering Insight:</strong> Drop Wire มี <strong>{fmt(total_drop)} tickets</strong> — สาเหตุหลักคือสายหน้าบ้านเสื่อมสภาพ ควรเปลี่ยนเป็น <strong>Pre-terminated Flat Drop Cable</strong> และติดตาม SLA ช่างซ่อม | L2 Splitter {fmt(total_l2)} tickets โดยเฉพาะ <strong>ชลบุรี (5,107)</strong> ควรทำ L2 Quality Audit
     </div>
 
-    <!-- SCAB Hotspot Table -->
+    <!-- L2 Splitter Name (SCAB) Hotspot Table -->
     <div class="table-section">
       <div class="table-toolbar">
-        <div class="table-title">🔥 SCAB Hotspot — ODN Repeat Fault (>=3 tickets Jan–Jun)</div>
+        <div class="table-title">🔥 L2 Splitter Name (SCAB) Hotspot — ODN Repeat Fault (>=3 tickets Jan–Jun)</div>
       </div>
       <div class="table-wrap">
         <table>
           <thead><tr>
-            <th>Area Name (Thai - Eng)</th><th>Total ODN Tickets</th><th>Risk Level</th>
+            <th>L2 Splitter Name (SCAB) & Area</th><th>Total ODN Tickets</th><th>Risk Level</th>
           </tr></thead>
           <tbody>
             {scab_rows_html}
@@ -644,13 +653,13 @@ tbody tr:last-child td {{ border-bottom: none; }}
 <div id="tab-hotspot" class="tab-section">
   <div class="page-header">
     <h1>🔥 Infrastructure Fault Hotspots</h1>
-    <p>NN_ID และ SCAB ที่มีการแจ้งซ่อมซ้ำสูงสุด — ลำดับความสำคัญสำหรับ Field Inspection & Modernization</p>
+    <p>OLT Parent Node (NN_ID) และ L2 Splitter Name (SCAB) ที่มีการแจ้งซ่อมซ้ำสูงสุด — ลำดับความสำคัญสำหรับ Field Inspection & Modernization</p>
   </div>
   <div class="main-wrap">
     <div class="charts-grid g-2">
       <div class="chart-card">
-        <h3>Top 20 NN_ID — Infra Fault Hotspot (6M)</h3>
-        <p>OLT Cluster ที่มีปัญหาสะสมมากสุด — ควรเร่ง Site Audit</p>
+        <h3>Top 20 OLT Parent Node (NN_ID) — Hotspot (6M)</h3>
+        <p>OLT Parent Node ที่มีปัญหาสะสมมากสุด — ควรเร่ง Site Audit</p>
         <div class="chart-wrap" style="height:340px"><canvas id="chartNNID"></canvas></div>
       </div>
       <div class="chart-card">
@@ -660,17 +669,17 @@ tbody tr:last-child td {{ border-bottom: none; }}
       </div>
     </div>
 
-    <!-- NN_ID Table -->
+    <!-- OLT Parent Node Table -->
     <div class="table-section">
       <div class="table-toolbar">
-        <div class="table-title">🔥 Top 20 NN_ID — Infra Fault Cluster (OLT + L2 + Drop + Fiber)</div>
-        <input class="search-input" id="search-nn" type="text" placeholder="🔍 ค้นหา NN_ID...">
+        <div class="table-title">🔥 Top 20 OLT Parent Node (NN_ID) — Infra Fault Cluster (OLT + L2 + Drop + Fiber)</div>
+        <input class="search-input" id="search-nn" type="text" placeholder="🔍 ค้นหา OLT Parent Node...">
       </div>
       <div class="table-wrap">
         <table id="tbl-nn">
           <thead><tr>
             <th onclick="sortNN(0)">Rank</th>
-            <th onclick="sortNN(1)">NN_ID</th>
+            <th onclick="sortNN(1)">OLT Parent Node (NN_ID) & Area</th>
             <th onclick="sortNN(2)">Total Infra Tickets</th>
             <th>Risk</th><th>Recommended Action</th>
           </tr></thead>
@@ -702,7 +711,7 @@ tbody tr:last-child td {{ border-bottom: none; }}
       <div class="plan-item">
         <div class="plan-prio p1">P1</div>
         <div>
-          <div class="plan-title">NN_ID Hotspot Emergency Audit</div>
+          <div class="plan-title">OLT Parent Node (NN_ID) Hotspot Emergency Audit</div>
           <div class="plan-desc">200402-001 (2,609 tickets), 103902-001 (1,260), 100502-001 (1,017) — ต้องส่งทีม Field Inspection เพื่อตรวจสภาพ OLT, Splitter, และ Drop Wire ใน Cluster เหล่านี้โดยเร่งด่วน</div>
         </div>
       </div>
@@ -759,8 +768,8 @@ tbody tr:last-child td {{ border-bottom: none; }}
       <div class="plan-item">
         <div class="plan-prio p3">P3</div>
         <div>
-          <div class="plan-title">Predictive Maintenance System — NN_ID Clustering</div>
-          <div class="plan-desc">ใช้ข้อมูล NN_ID Hotspot เพื่อสร้าง Predictive Maintenance Model — OLT Cluster ที่ fault สะสม > 500 tickets ควรได้รับ Preventive Visit แทนการรอ Report Fault</div>
+          <div class="plan-title">Predictive Maintenance System — OLT Parent Node Clustering</div>
+          <div class="plan-desc">ใช้ข้อมูล OLT Parent Node (NN_ID) Hotspot เพื่อสร้าง Predictive Maintenance Model — OLT Parent Node ที่ fault สะสม > 500 tickets ควรได้รับ Preventive Visit แทนการรอ Report Fault</div>
         </div>
       </div>
       <div class="plan-item">
@@ -793,7 +802,7 @@ tbody tr:last-child td {{ border-bottom: none; }}
             <tr><td>Drop Wire Fault Rate</td><td style="color:var(--green)">{pct(total_drop,total_tickets)}%</td><td>→ Stable ~12%</td><td>&lt;10%</td><td><span class="badge badge-orange">ABOVE TARGET</span></td></tr>
             <tr><td>Fiber Outage Rate</td><td style="color:#f472b6">{pct(total_fiber,total_tickets)}%</td><td class="trend-up">▲ May 9.08%</td><td>&lt;5%</td><td><span class="badge badge-red">CRITICAL</span></td></tr>
             <tr><td>CPE Fault Rate</td><td style="color:var(--yellow)">{pct(total_modem,total_tickets)}%</td><td class="trend-dn">▼ ลดลงจาก 26.86%</td><td>&lt;20%</td><td><span class="badge badge-yellow">MONITOR</span></td></tr>
-            <tr><td>Top NN_ID Fault (200402-001)</td><td style="color:var(--red)">2,657 tickets</td><td class="trend-up">▲ Critical Cluster</td><td>&lt;200</td><td><span class="badge badge-red">ACTION NOW</span></td></tr>
+            <tr><td>Top OLT Parent Node Fault (200402-001)</td><td style="color:var(--red)">2,657 tickets</td><td class="trend-up">▲ Critical Cluster</td><td>&lt;200</td><td><span class="badge badge-red">ACTION NOW</span></td></tr>
           </tbody>
         </table>
       </div>
@@ -993,14 +1002,14 @@ makeChart('chartOLTProvHS', {{
   options: {{ responsive:true, maintainAspectRatio:false, indexAxis:'y', plugins:{{ legend:{{ display:false }} }}, scales:{{ x:{{ ticks:{{ color:'#64748b' }}, grid:{{ color:'#1e293b' }} }}, y:{{ ticks:{{ color:'#94a3b8', font:{{ size:10 }} }}, grid:{{ display:false }} }} }} }}
 }});
 
-// ── NN_ID Table ──────────────────────────────────────────────
-const NN_DATA = {json.dumps(nn_items)}.map(([id,v],i)=>([i+1, id, v]));
+// ── OLT Parent Node (NN_ID) Table ─────────────────────────────
+const NN_DATA = {json.dumps(nn_items)}.map(([id,v,area],i)=>([i+1, id, v, area]));
 let nnSorted = [...NN_DATA];
 function renderNN(data) {{
   const tbody = document.getElementById('tbody-nn');
-  tbody.innerHTML = data.map(([rank,id,cnt])=>`<tr>
+  tbody.innerHTML = data.map(([rank,id,cnt,area])=>`<tr>
     <td style="color:var(--muted)">${{rank}}</td>
-    <td><b style="color:var(--accent)">${{id}}</b></td>
+    <td><b style="color:var(--accent)">${{id}}</b> <span style="color:var(--muted);font-size:.78rem">(${{area}})</span></td>
     <td style="color:var(--orange);font-weight:700">${{cnt.toLocaleString()}}</td>
     <td><span class="badge ${{cnt>=2000?'badge-red':cnt>=1000?'badge-yellow':'badge-blue'}}">${{cnt>=2000?'CRITICAL':cnt>=1000?'HIGH':'MEDIUM'}}</span></td>
     <td style="color:var(--muted);font-size:.78rem">${{cnt>=2000?'🚨 Emergency Audit':cnt>=1000?'⚠️ Site Inspection':'📋 Schedule Visit'}}</td>
@@ -1009,7 +1018,7 @@ function renderNN(data) {{
 renderNN(NN_DATA);
 document.getElementById('search-nn').addEventListener('input', function() {{
   const q = this.value.toLowerCase();
-  renderNN(NN_DATA.filter(r => r[1].toLowerCase().includes(q)));
+  renderNN(NN_DATA.filter(r => r[1].toLowerCase().includes(q) || r[3].toLowerCase().includes(q)));
 }});
 function sortNN(col) {{
   nnSorted.sort((a,b) => col===2 ? b[col]-a[col] : String(a[col]).localeCompare(String(b[col])));
